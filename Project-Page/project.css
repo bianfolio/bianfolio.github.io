@@ -130,7 +130,6 @@ html:has(#immersive[open]),html.reading-transect{overflow:hidden}
 #view{flex:1;position:relative;overflow:hidden;isolation:isolate}
 #board{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .85s cubic-bezier(.22,.68,.25,1)}
 #board>.artwork{position:absolute;display:block;max-width:none;opacity:0;transition:opacity .5s}
-#board>.route{transition:opacity .5s,clip-path .48s ease-in-out}
 #board>.shown{opacity:1}#board>svg.artwork{transition:none}
 #board #wipe{animation:none!important;transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
 @media(min-width:901px){.introduction{row-gap:0}.intro-copy{display:contents}.intro-heading{grid-column:1/-1}.archive{grid-column:2;grid-row:2;align-self:start}}
