@@ -1,0 +1,25 @@
+#detail-y2s2[aria-hidden="true"] { visibility: hidden; }
+#detail-y2s2[aria-hidden="false"] .zine-entry article { animation: unfold-entry .5s .1s both; }
+@keyframes unfold-entry { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+/* Type sizes are in board coordinates. The desktop reference is a 1243-unit drawing scaled to 595.276. */
+.zine-entry { pointer-events: none; }
+.zine-entry article { font: 9.58px/1.42 Garamond, Georgia, serif; color: #42352a; }
+.zine-entry h3 { margin: 0 0 .55em; font: bold 17.24px/1.08 Garamond, Georgia, serif; letter-spacing: normal; color: inherit; }
+.zine-entry p { text-wrap: pretty; margin: 0; font: inherit; color: inherit; }
+.zine-entry .project-description { margin: 1.3em 0 2em 1.6em; }
+.zine-entry small { display: block; margin-top: .7em; color: #715b4b; font: 8.62px/1.25 Garamond, Georgia, serif; }
+.zine-card { position: relative; pointer-events: auto; display: block; width: 100%; aspect-ratio: 842/595; padding: 0; border: 0; background: transparent; cursor: pointer; }
+@media(max-width:760px){
+  .zine-entry article {font-size:10px;}
+  .zine-entry .zine-card {width:82%;}
+  .zine-entry h3 {font-size:16px;}
+  .zine-entry small {font-size:8px;}
+}
+.zine-card img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(1);transition:transform .24s .24s ease-out}
+.zine-card .back,.zine-card.reverse .front {transform:scaleX(0);transition:transform .24s ease-in}
+.zine-card.reverse .back {transform:scaleX(1);transition:transform .24s .24s ease-out}
+.zine-card:focus-visible::after {content:"";position:absolute;inset:1px;border:2px solid #874736}
+@media(prefers-reduced-motion:reduce){#detail-y2s2 * {animation:none!important;transition:none!important}}
+
+.postcard-departure{position:fixed;inset:0;overflow:hidden;z-index:10000;pointer-events:auto}
+.postcard-departure img{position:absolute;display:block;max-width:none;transform-origin:center}

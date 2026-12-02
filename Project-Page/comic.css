@@ -1,0 +1,29 @@
+header { justify-content:flex-start; }
+.project-shortcut { border:0; border-left:1px solid var(--rule); padding:.15em 0 .15em 1.1em; background:transparent; color:#65594d; font-size:.92rem; }
+.project-shortcut:hover, .revisit:hover { text-decoration:underline; }
+.comic-reader[hidden], .board-archive[hidden], footer nav[hidden] { display:none; }
+.comic-reader, .board-archive { position:relative; z-index:4; background:var(--paper); }
+.comic-reader { overflow:hidden; background:#b5beb4; }
+.comic-art { position:absolute; inset:0; display:block; width:100%; height:100%; margin:0; padding:0; overflow:hidden; border:0; background:transparent; text-align:left; }
+.comic-art:focus-visible { outline-offset:-6px; }
+.comic-sheet { display:block; position:absolute; left:0; top:0; width:3338px; height:2358px; transform-origin:0 0; transition:transform .64s cubic-bezier(.33,.03,.18,1); pointer-events:none; }
+.comic-sheet.arrive { transition:none; }
+.comic-sheet img { position:absolute; display:block; opacity:0; transition:opacity .28s ease; }
+.comic-sheet img.revealed { opacity:1; }
+.comic-sheet img.revealed.earlier { opacity:.72; }
+@media(max-width:700px) and (orientation:portrait) { .comic-sheet img.revealed.earlier { opacity:.48; } }
+.comic-controls { gap:clamp(.8em,2.4vw,3em); }
+.comic-count { color:#65594d; font-variant-numeric:tabular-nums; font-size:.85rem; }
+.board-archive { overflow:hidden; display:grid; }
+.archive-track { display:flex; min-height:0; min-width:0; transition:transform .48s cubic-bezier(.3,.04,.14,1); }
+.archive-track figure { flex:0 0 100%; min-width:0; padding:clamp(8px,2vw,36px); display:grid; place-items:center; container-type:size; }
+.archive-track a { display:block; width:min(100cqw,141.5cqh); aspect-ratio:1.415; cursor:zoom-in; }
+.archive-track img { width:100%; height:100%; object-fit:contain; display:block; }
+.archive-controls button[aria-current=page] { color:var(--ink); border-color:currentColor; font-weight:700; }
+.archive-controls .revisit { margin-left:1em; }
+@media(max-width:700px) and (orientation:portrait) {
+  .archive-controls { gap:0; }
+  .archive-controls .revisit { margin-left:0; font-size:.77rem; }
+}
+
+

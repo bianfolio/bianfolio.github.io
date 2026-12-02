@@ -1,0 +1,70 @@
+@font-face{font-family:Folio;src:url(assets/fonts/Garamond-Regular.ttf)}@font-face{font-family:Folio;src:url(assets/fonts/Garamond-Bold.ttf);font-weight:700}
+:root{--paper:#f8f5ee;--ink:#42352a;--rule:#d8cebd;--sage:#b5beb5;--edge:clamp(18px,4vw,76px);font:18px/1.3 Folio,Garamond,Georgia,serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+figure,p,h1,h2{margin:0}a,button{color:inherit;font:inherit}a{text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #80563e;outline-offset:3px}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:0 var(--edge);gap:1em}header{min-height:3.6rem;border-bottom:1px solid var(--rule);font-size:.92rem}footer{min-height:4.2rem;border-top:1px solid var(--rule)}
+ .rail{display:grid;position:relative;min-height:0;overflow:hidden;isolation:isolate;overscroll-behavior:contain}
+.rail>section{grid-area:1/1;min-width:0;min-height:0}
+.studio{display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.reading{padding:clamp(15px,3.4vw,60px) var(--edge);display:grid;align-items:center;position:relative;min-width:0;overflow:hidden}
+.introduction h1{font-size:clamp(3.5rem,7vw,9rem);line-height:.86;font-weight:400;letter-spacing:-.045em;margin:.26em 0 .45em}.introduction em{font-weight:400}
+.instruction,.drawing-caption,.page-count{color:#65594d;font-size:.9rem}.instruction::before{content:"";display:inline-block;width:1.5em;border-top:1px solid currentColor;margin:0 .65em .24em 0}
+.building{background:var(--sage);display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:.75em;padding:clamp(12px,2vw,38px);min-height:0;min-width:0}
+.elevation{position:relative;aspect-ratio:838/990;height:100%;max-width:100%;max-height:100%;width:auto;min-height:0;align-self:center}
+.elevation img,.elevation svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.elevation svg{overflow:visible}.halo{fill:none;stroke:white;stroke-width:4;filter:drop-shadow(0 0 3px #44392e);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.72);transition:opacity .3s,transform .45s}.halo.active{opacity:1;transform:scale(1)}
+.drawing-caption{justify-self:end}.perspectives{display:grid;height:100%;align-items:center;min-height:0}.perspectives[hidden],.introduction[hidden]{display:none}.perspectives figure{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:1rem;height:100%;min-height:0;opacity:0;transform:translateX(10px);transition:opacity .36s,transform .45s;pointer-events:none}.perspectives figure.active{opacity:1;transform:none}
+.perspectives img{display:block;width:100%;max-height:74%;object-fit:contain;object-position:left center}.perspectives figcaption{display:flex;align-items:baseline;gap:.7rem}.perspectives h2{font-weight:400;font-size:clamp(1.25rem,2.4vw,2.8rem);line-height:1}.room-number{font-size:.9rem;color:var(--accent);border-bottom:2px solid currentColor}
+.board {z-index:2;display:grid;place-items:center;container-type:size;padding:clamp(8px,2vw,36px);pointer-events:none;visibility:hidden;transition:visibility 0s .72s;}
+.board::before {content:"";position:absolute;inset:0;background:var(--paper);opacity:0;transition:opacity .56s ease;}
+.board a {position:relative;display:block;width:min(100cqw,141.4cqh);aspect-ratio:1548/1095;cursor:zoom-in;}
+.board img {display:block;width:100%;height:100%;transform-origin:0 0;transform:var(--facade-frame,none);clip-path:inset(5.845% 0 3.744% 45.865%);transition:transform .7s cubic-bezier(.38,.05,.18,1),clip-path .7s cubic-bezier(.38,.05,.18,1);}
+.rail.full-board .board {visibility:visible;pointer-events:auto;transition-delay:0s;}
+.rail.full-board .board::before {opacity:1;}
+.rail.full-board .board img {transform:none;clip-path:inset(0);}
+footer nav{display:flex;align-items:center;gap:clamp(0px,.65vw,14px)}nav button{background:none;border:0;padding:.55em .35em;color:#766b5c;border-bottom:1px solid transparent;font-size:.9em}nav button[aria-current=step]{color:var(--ink);border-color:currentColor;font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px) and (orientation:portrait){
+ header{min-height:2.8rem}.studio{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:52% 48%}.building{grid-row:1;align-self:stretch;padding:10px var(--edge);gap:0;position:relative}.drawing-caption{position:absolute;right:12px;bottom:7px;font-size:.72rem}.elevation{justify-self:end;margin-right:5%}.reading{grid-row:2;padding:15px var(--edge)}.introduction h1{font-size:clamp(2.9rem,12vw,5rem);margin:.15em 0 .25em}.introduction h1 br{display:none}.introduction h1 em::before{content:" "}.perspectives figure{gap:.45em}.perspectives img{width:auto;max-width:100%;align-self:flex-start;max-height:81%;min-height:0}.perspectives figcaption{gap:.5em}footer{min-height:3.2rem;justify-content:center;padding:0 7px}.section-name,.page-count{display:none}footer nav{width:100%;justify-content:space-around}nav button{min-height:44px;font-size:.84rem}
+}
+@media(max-height:500px) and (orientation:landscape){header,footer{min-height:2.2rem}.introduction h1{font-size:3.3rem}.reading,.building{padding:8px 20px}.perspectives figure{gap:.4rem}}
+@media(prefers-reduced-motion:no-preference){body.arriving .studio{animation:arrive .55s cubic-bezier(.2,.7,.3,1) both}@keyframes arrive{from{opacity:0;transform:scale(1.018)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.plate-holder{width:100%;height:100%;min-height:0;container-type:size;display:grid;place-items:center}
+.plate-holder .elevation{width:min(100cqw,84.6465cqh);height:auto;aspect-ratio:838/990;max-height:none;margin:0}
+.rail{touch-action:pinch-zoom}
+@media(max-width:700px) and (orientation:portrait){.plate-holder .elevation{justify-self:end;margin-right:5%}}
+@media(max-width:700px) and (orientation:portrait){
+  .building{grid-template-rows:minmax(0,1fr) auto;gap:3px}
+  .drawing-caption{position:static}
+}
+/* The poster introduction occupies the elevation's left-hand reading area. */
+header a span { margin-right: .28em; }
+.reading:has(.introduction:not([hidden])) { padding:0; align-items:stretch; min-height:0; }
+.introduction { min-height:0; overflow:visible; padding:clamp(16px,3vh,34px) clamp(20px,2.6vw,56px); }
+.introduction:focus-visible {outline:1px solid #ad9c84;outline-offset:-3px}
+.introduction .location {font-size:.9rem;}
+.introduction h1 {font-size:clamp(34px,4.7vw,90px);line-height:1.02;margin:.15em 0 .38em;}
+.project-copy {columns:2;column-fill:balance;column-gap:clamp(16px,1.65vw,34px);font-size:var(--copy-size,clamp(14px,.98vw,19px));line-height:1.33;text-align:justify;text-align-last:left;hyphens:none;word-break:normal;overflow-wrap:normal;}
+.project-copy p {margin:0;widows:2;orphans:2;}
+.introduction .instruction {margin-top:1.3em;}
+
+@media(max-width:700px) and (orientation:portrait){
+  .studio:has(.introduction:not([hidden])) {grid-template-rows:28% 72%;}
+  .introduction {padding:14px var(--edge) 20px;}
+  .introduction h1 em::before {content:none;}
+  .project-copy {font-size:var(--copy-size,14px);line-height:1.28;column-gap:13px;}
+  
+}
+
+.reading:has(.introduction:not([hidden])) {grid-template-rows:minmax(0,1fr);}
+@media(max-height:540px){.introduction{padding:7px 14px}.introduction h1{font-size:28px;margin:.05em 0 .18em}.introduction .instruction{font-size:13px;margin-top:.5em}.introduction .location{font-size:13px}}
+@media(max-height:620px) and (orientation:portrait){
+  .studio:has(.introduction:not([hidden])){grid-template-rows:18% 82%;}
+  .introduction{padding:6px 13px;}
+  .introduction h1{font-size:28px;margin:.06em 0 .2em;}
+  .introduction .location,.introduction .instruction{font-size:13px;}
+  .introduction .instruction{margin-top:.6em;}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .studio:has(.introduction:not([hidden])){grid-template-columns:62% 38%;}
+}
