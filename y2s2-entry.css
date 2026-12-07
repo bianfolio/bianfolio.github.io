@@ -6,12 +6,13 @@
 .zine-entry article { font: 9.58px/1.42 Garamond, Georgia, serif; color: #42352a; }
 .zine-entry h3 { margin: 0 0 .55em; font: bold 17.24px/1.08 Garamond, Georgia, serif; letter-spacing: normal; color: inherit; }
 .zine-entry p { text-wrap: pretty; margin: 0; font: inherit; color: inherit; }
-.zine-entry .project-description { margin: 1.3em 0 2em 1.6em; }
+.zine-entry .project-description { max-width: 176px; margin: 1em 0 1.25em; }
 .zine-entry small { display: block; margin-top: .7em; color: #715b4b; font: 8.62px/1.25 Garamond, Georgia, serif; }
-.zine-card { position: relative; pointer-events: auto; display: block; width: 100%; aspect-ratio: 842/595; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.zine-card { position: relative; pointer-events: auto; display: block; width: 147px; max-width: 100%; aspect-ratio: 842/595; padding: 0; border: 0; background: transparent; cursor: pointer; }
 @media(max-width:760px){
   .zine-entry article {font-size:10px;}
-  .zine-entry .zine-card {width:82%;}
+  .zine-entry .zine-card {width:108px;}
+  .zine-entry .project-description {max-width:150px;}
   .zine-entry h3 {font-size:16px;}
   .zine-entry small {font-size:8px;}
 }

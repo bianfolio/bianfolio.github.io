@@ -51,7 +51,7 @@
     // Leave clearance above the lower bend of the mobile ribbon.
     const topInset = frame.classList.contains('mobile-frames') ? 24 : 0;
     wrapper.setAttribute('y', Number(firstLine.getAttribute('y')) - topInset);
-    wrapper.setAttribute('width', slot.getAttribute('width'));
+    wrapper.setAttribute('width', frame.classList.contains('mobile-frames') ? 175 : 217);
     wrapper.setAttribute('height', '345');
     wrapper.setAttribute('class', 'zine-entry');
     const article = document.createElement('article');
