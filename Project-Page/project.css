@@ -121,6 +121,13 @@ html:has(#immersive[open]),html.reading-transect{overflow:hidden}
 .immersive-caption{bottom:max(18px,env(safe-area-inset-bottom));left:18px;display:grid;padding:10px 16px;font-size:15px}
 .immersive-caption strong{font-size:22px}
 .reading-transect body>:is(main,header,footer){display:none}
+/* Render the first ridge directly while the interactive reader initializes. */
+.starting-transect #transect-track[hidden] { display:block!important; }
+.starting-transect #return-top, .starting-transect .stage-bar { visibility:hidden; }
+#ridge-preview { display:none; }
+.starting-transect #ridge-preview { display:block; position:absolute; inset:9px 12px; width:calc(100% - 24px); height:calc(100% - 18px); }
+#ridge-preview #wipe { transform:scaleX(0); }
+
 #transect-track{position:fixed;inset:0;z-index:10;background:white;touch-action:none;overscroll-behavior:none}
 .stage{height:100%;display:flex;flex-direction:column}
 .stage-bar{padding:12px var(--edge);background:var(--paper);flex-wrap:wrap;min-height:55px}

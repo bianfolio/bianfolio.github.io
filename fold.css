@@ -134,3 +134,11 @@ header{padding:0 4vw;height:58px;display:flex;align-items:center;justify-content
  .variation-grid h4{margin-top:0}
  .final-drawings{gap:36px}
 }
+
+.diary-return { position:fixed; z-index:5; top:55%; right:max(4px,env(safe-area-inset-right)); transform:translateY(-50%); display:grid; place-items:center; width:clamp(75px,7vw,120px); min-height:44px; }
+.diary-return img { grid-area:1/1; width:100%; height:auto; pointer-events:none; }
+.diary-return .filled { opacity:var(--progress,0); }
+@media (max-width:700px) {
+  .diary-return { top:auto; bottom:max(8px,env(safe-area-inset-bottom)); transform:none; }
+}
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
