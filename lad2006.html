@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flamenco of Shade · LAD2006</title>
+  <meta name="author" content="ChuQi Bian">
+  <link rel="preload" as="image" href="assets/lad2006/zine-front.webp">
+  <link rel="stylesheet" href="fold.css"><script defer src="fold.js"></script>
+</head>
+<body>
+<header><a href="index.html#y2s1">← Selected Works</a></header>
+<main>
+<div class="opening">
+  <section class="intro" aria-labelledby="project-name">
+    <p class="location">Holland Village, Singapore</p>
+    <h1 id="project-name">Flamenco<br><i>of Shade</i></h1>
+    <div class="project-copy">
+      <p>It began with a zine. On three sheets of A4 paper, I drew Holland Village in blue pen beside a European street I had imagined. Across the upper half, a row of windows meets the eaves of a shophouse. Below, two cyclists ride towards the same fold. Closing just one side changes which buildings share a skyline and which street the cyclists seem to inhabit. On the reverse, the everyday life of Holland Village runs&nbsp;across&nbsp;the&nbsp;page.</p>
+      <p>What would it take to linger over a meal in the heat of a Singapore afternoon? Like a flamenco skirt, the canopies open and fold. A narrow arc, a wide arc and a straight span make shelters of different sizes and transparencies. In the park beside the cafés, people can pull a canopy out to make a shaded room for lunch. Across the road, the former car park becomes a plaza for markets and festivals. As the sun shifts or a crowd disperses, people can draw the shade back and leave the ground&nbsp;open&nbsp;for&nbsp;others.</p>
+    </div>
+  </section>
+  <section class="bench" aria-label="Interactive blue pen zine">
+    <div class="top"><span>Photo diary</span><button id="turn" aria-label="Turn the paper over">Turn over ↻</button></div>
+    <div class="field">
+      <canvas aria-label="Fold the blue pen drawings of European and Singaporean façades and streets. The reverse shows daily life in Holland Village."></canvas>
+      <button class="edge seam" id="seam" aria-label="Choose a half at the middle crease" aria-controls="halves" aria-expanded="false" disabled></button>
+      <div class="half-menu" id="halves" role="group" aria-label="Choose a paper view" hidden><button data-view="-1">Upper · Façades</button><button data-view="1">Lower · Street</button><button data-view="0">Whole sheet</button></div>
+    </div>
+    <div class="readout"><span id="side">Front</span><button id="reset">Unfold all</button></div>
+    <div class="folds" aria-label="Fold or unfold the paper"><button data-fold="left">Left gate</button><button data-fold="right">Right gate</button><button id="choose" aria-controls="halves" disabled>Choose half</button></div>
+    <span id="status" class="sr" role="status"></span>
+  </section>
+</div>
+<section class="map-study" id="memory-map" aria-labelledby="map-title">
+  <div class="map-copy">
+    <h2 id="map-title">Memory Map</h2>
+    <p>What stayed with me after walking through Holland Village? At Holland Piazza I drew the curve of the building. Near Chip Bee I drew the shopfronts one by one. Between them, I marked the trees, bicycles and café tables I remembered along the way.</p>
+    <p>Before the redesign, a road separated the triangular park beside the shophouses from the former car park opposite. The MRT station linked the two underground. At street level, the narrow bridge out of Chip Bee Gardens brought pedestrians close to traffic, and the route between the two sites was hard to follow.</p>
+    <a href="assets/lad2006/memory-map.webp">View full drawing <span aria-hidden="true">↗</span></a>
+  </div>
+  <img class="map-drawing" src="assets/lad2006/memory-map.webp" width="2600" height="1886" loading="lazy" decoding="async" alt="Blue pen memory map of Holland Village, with Holland Piazza to the left and the shophouses around Chip Bee to the right.">
+</section>
+<section class="site-study" id="human-flow" aria-labelledby="flow-title">
+  <div class="study-heading">
+    <h2 id="flow-title">Human Flow</h2>
+    <p>At MRT Exit C, someone looking for the way to One Holland Village arrives at the same crossing as a resident heading home. There is little room to stop and find your bearings while others are trying to pass.</p>
+  </div>
+  <div class="flow-pair">
+    <figure>
+      <a href="assets/lad2006/locals-visitors.webp" aria-label="View full drawing of locals’ and visitors’ routes"><img src="assets/lad2006/locals-visitors.webp" width="1650" height="1100" loading="lazy" alt="Arrows loop through the triangular park and former car park and continue towards the shopping streets."></a>
+      <figcaption><h3>Locals &amp; Visitors</h3><p>Follow the arrows around the park and out to the shops. At the crossing, people who pause to choose a café or look for the station share the pavement with people walking straight through.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/lad2006/expats-residents.webp" aria-label="View full drawing of expats’ and residents’ routes"><img src="assets/lad2006/expats-residents.webp" width="1650" height="1100" loading="lazy" alt="Routes from several residential side streets join the road beside the former car park."></a>
+      <figcaption><h3>Expats &amp; Residents</h3><p>Read this map from the residential streets on the right. Several routes feed into one street beside the former car park. For someone making this trip every day, a clear passage to the MRT matters most where those routes meet the flow from the shops.</p></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="site-study" id="walking-experience" aria-labelledby="walking-title">
+  <div class="walk-overview">
+    <div class="walk-copy">
+      <h2 id="walking-title">Walking Experience</h2>
+      <p>I used Kevin Lynch’s account of paths, edges and nodes in <cite>The Image of the City</cite> to read Holland Village at walking pace. I traced each route, then marked the places where I changed direction, slowed down or stopped.</p>
+      <p>On the map, solid circles mark junctions and arrivals. Open circles pick out smaller moments along the way. The photographs below pair what I saw at each stop with a European scene it brought to mind.</p>
+    </div>
+    <a href="assets/lad2006/walking-experience.webp" aria-label="View full walking experience map and legend"><img src="assets/lad2006/walking-experience.webp" width="2600" height="1599" loading="lazy" alt="Map of paths, edges, obstacles and three ambiences. Solid pink and open circles locate the stops documented below."></a>
+  </div>
+  <div class="walk-details">
+    <figure>
+      <a href="assets/lad2006/walking-junctions.webp" aria-label="Enlarge the study of exits and crossings"><img src="assets/lad2006/walking-junctions.webp" width="2600" height="1839" loading="lazy" alt="Seven photographed nodes, from MRT Exit A to Exit B, paired with European references and field notes."></a>
+      <figcaption><h3>Exits &amp; crossings</h3><p>Exit A leads straight into traffic. At Exit C, paths converge around the taxi stand and the crossing. Exit B is quieter and greener. The Bologna arcades suggested how shelter might continue beyond that exit.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/lad2006/walking-walls.webp" aria-label="Enlarge the study of walls and murals"><img src="assets/lad2006/walking-walls.webp" width="2600" height="1839" loading="lazy" alt="Paired photographs of a mall, painted walls and planted edges, with outlines connecting the stops."></a>
+      <figcaption><h3>Walls &amp; murals</h3><p>From one point on the path, a barrier leaves only the mall in view. Farther along, plants spill over brickwork and a painted wall gives the walker a reason to slow down.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/lad2006/walking-shopfronts.webp" aria-label="Enlarge the study of shopfronts and shade"><img src="assets/lad2006/walking-shopfronts.webp" width="2600" height="1839" loading="lazy" alt="Holland Village shopfronts, bicycle parking and tree cover paired with European streets and park scenes."></a>
+      <figcaption><h3>Shopfronts &amp; shade</h3><p>At the shops, a doorway or an awning marks the next stop. In the park, bicycles stand beneath the trees. These two kinds of shelter suggested where a canopy could extend the walk or make room for a table.</p></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="site-study canopy-study" id="canopy-design" aria-labelledby="canopy-title">
+  <div class="walk-copy">
+    <h2 id="canopy-title">Designing with shade</h2>
+    <p>In the café park, I noticed how little it took to turn a path into a place to sit. A table under an awning or a patch of grass beneath a tree could hold someone for an afternoon. At the MRT exit, that same pause could block the way. I began to draw where shade might let people linger while leaving a clear route past them.</p>
+    <p>In the sketch, a straight span guides the walk, a narrow arc turns with it, and a wide arc makes room around a table or a picnic lawn. Each can unfold on its own. Across the road, the same pieces shelter market stalls on festival days and fold back to leave a clear path across the plaza.</p>
+  </div>
+  <figure><a href="assets/lad2006/modular-idea.webp"><img src="assets/lad2006/modular-idea.webp" width="1550" height="1160" loading="lazy" alt="Blue pen sketch of three canopy shapes, annotated by hand with gathering, overlap, path and node."></a></figure>
+</section>
+<section class="site-study model-study" id="shelter-model" aria-labelledby="model-title">
+  <div class="study-heading">
+    <h2 id="model-title">The shelter tracks</h2>
+    <p>I built both sites in one model to see where the shade could travel. The café park and the market plaza share a kit of three shapes on two levels. The light blue track sits above the dark blue one.</p>
+  </div>
+  <div class="model-gallery" role="region" aria-label="Model photographs, scroll horizontally" tabindex="0">
+    <figure><img src="assets/lad2006/model-overview.webp" alt="Overhead view of the café park on the left and the market plaza on the right." loading="lazy"><figcaption>Both sites</figcaption></figure>
+    <figure><img src="assets/lad2006/model-park.webp" alt="Curved shelters beside the row of shophouses, with the MRT exit at the foot of the plan." loading="lazy"><figcaption>Café park</figcaption></figure>
+    <figure><img src="assets/lad2006/model-plaza.webp" alt="Long tracks leading from the narrow end of the plaza into its wider gathering area." loading="lazy"><figcaption>Market plaza</figcaption></figure>
+    <figure><img src="assets/lad2006/model-oblique.webp" alt="Both halves of the physical model seen at an angle." loading="lazy"><figcaption>Oblique view</figcaption></figure>
+    <figure><img src="assets/lad2006/model-detail.webp" alt="A wide blue arc in front of the tree trunks, above the contours of the lawn." loading="lazy"><figcaption>Curve detail</figcaption></figure>
+    <figure><img src="assets/lad2006/model-curve-levels.webp" alt="Two blue shelter edges at different heights beside a model tree." loading="lazy"><figcaption>Curve detail · Two levels</figcaption></figure>
+    <figure><img src="assets/lad2006/model-curve-sequence.webp" alt="Slim and wide blue curves winding between model trees." loading="lazy"><figcaption>Curve detail · Linked arcs</figcaption></figure>
+    <figure><img src="assets/lad2006/presentation-board.webp" alt="Front view of the final pin-up with the folded zine, canopy study and four project panels." loading="lazy"><figcaption>Final pin-up</figcaption></figure>
+    <figure><img src="assets/lad2006/presentation-installation.webp" alt="The site model on the floor in front of the project panels on presentation day." loading="lazy"><figcaption>Presentation day</figcaption></figure>
+  </div>
+  <div class="track-comparison">
+    <h3>Along the track</h3>
+    <p>Move the slider to compare how all three modules extend along their tracks.</p>
+    <div class="module-lineup">
+      <figure>
+        <svg viewBox="270 121 58 38" aria-hidden="true" fill="none" stroke="#123D96">
+          <path d="M287.343,154.116 c-2.577-11.16,5.668-22.592,18.415-25.535" stroke-width=".38"/>
+          <path class="shared-canopy" d="M287.343,154.116 c-2.577-11.16,5.668-22.592,18.415-25.535" pathLength="100" stroke-width="6.1132" stroke-dasharray="100 101"/>
+        </svg>
+        <figcaption><strong>Long narrow arc</strong><span>Turns with the walk.</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="293 156 58 38" aria-hidden="true" fill="none" stroke="#123D96">
+          <path d="M333.004 170.551L311.067 175.999" stroke-width=".38"/>
+          <path class="shared-canopy" d="M333.004 170.551L311.067 175.999" pathLength="100" stroke-width="6.1132" stroke-dasharray="100 101"/>
+        </svg>
+        <figcaption><strong>Narrow straight</strong><span>Guides the route.</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="266 143 58 38" aria-hidden="true" fill="none" stroke="#123D96">
+          <path d="M284.467,156.548 c2.889,11.651,13.499,19.046,23.7,16.517" stroke-width=".38"/>
+          <path class="shared-canopy" d="M284.467,156.548 c2.889,11.651,13.499,19.046,23.7,16.517" pathLength="100" stroke-width="13.0669" stroke-dasharray="100 101"/>
+        </svg>
+        <figcaption><strong>Wide arc</strong><span>Marks a place to gather.</span></figcaption>
+      </figure>
+    </div>
+    <div class="common-travel"><span>Retracted</span><input id="shelter-travel" type="range" value="100" aria-label="Extension of all three modules"><span>Extended</span></div>
+  </div>
+  <div class="lawn-study" id="canopy-workshop">
+    <div class="lawn-legend">
+      <h3>Around the café lawn</h3>
+      <p>Drag along a blue shelter to open or retract it. Where the tracks cross, the light blue shelter passes over the dark blue one.</p>
+      <p class="lawn-invitation" role="status" aria-live="polite">Extend the wide arc at the lower left to welcome people onto the lawn.</p>
+    </div>
+    <svg class="lawn-plan" viewBox="257 98 123 94" role="group" aria-label="Adjust the two layers of shelter around one complete lawn enclosure">
+      <g class="lawn-life" aria-hidden="true">
+        <g transform="translate(307 148)"><g class="lawn-guest" style="--entry-x:-28px;--entry-y:-5px;--via-x:-11px;--via-y:-6px;--arrival:0s">
+          <image href="assets/lad2006/lawn/turning.webp" x="-2.25" y="-2.25" width="4.5" height="4.5" transform="rotate(70)"/>
+        </g></g>
+        <g transform="translate(311 152)"><g class="lawn-guest" style="--entry-x:-33px;--entry-y:0px;--via-x:-12px;--via-y:-3px;--arrival:0.42s">
+          <image href="assets/lad2006/lawn/greeting.webp" x="-2.25" y="-2.25" width="4.5" height="4.5" transform="rotate(-30)"/>
+        </g></g>
+        <g transform="translate(321 141)"><g class="lawn-guest" style="--entry-x:12px;--entry-y:-30px;--via-x:9px;--via-y:-11px;--arrival:0.22s">
+          <image href="assets/lad2006/lawn/leaning.webp" x="-1.95" y="-1.95" width="3.9" height="3.9" transform="rotate(82)"/>
+        </g></g>
+        <g transform="translate(325 143)"><g class="lawn-guest" style="--entry-x:15px;--entry-y:-27px;--via-x:7px;--via-y:-9px;--arrival:0.85s">
+          <image href="assets/lad2006/lawn/companion.webp" x="-2.15" y="-2.15" width="4.3" height="4.3" transform="rotate(-82)"/>
+        </g></g>
+        <g transform="translate(333 153)"><g class="lawn-guest" style="--entry-x:29px;--entry-y:2px;--via-x:13px;--via-y:6px;--arrival:0.56s">
+          <image href="assets/lad2006/lawn/crossing.webp" x="-2.35" y="-2.35" width="4.7" height="4.7" transform="rotate(-60)"/>
+        </g></g>
+        <g transform="translate(329 157)"><g class="lawn-guest" style="--entry-x:30px;--entry-y:4px;--via-x:12px;--via-y:3px;--arrival:1.36s">
+          <image href="assets/lad2006/lawn/arms-open.webp" x="-2.3" y="-2.3" width="4.6" height="4.6" transform="rotate(-14)"/>
+        </g></g>
+        <g transform="translate(319 156)"><g class="lawn-guest" style="--entry-x:-33px;--entry-y:17px;--via-x:-11px;--via-y:4px;--arrival:1.15s">
+          <image class="picnic-arrival" href="assets/lad2006/lawn/strolling.webp" x="-2" y="-2.5" width="4" height="5"/>
+          <image class="picnic-rest" href="assets/lad2006/lawn/picnic.webp" x="-3.95" y="-3.95" width="7.9" height="7.9" transform="rotate(14)"/>
+        </g></g>
+        <g transform="translate(313 160)"><g class="lawn-guest" style="--entry-x:-32px;--entry-y:12px;--via-x:-9px;--via-y:4px;--arrival:1.77s">
+          <image href="assets/lad2006/lawn/resting.webp" x="-2.4" y="-2.4" width="4.8" height="4.8" transform="rotate(35)"/>
+        </g></g>
+        <image class="lawn-tree" href="assets/lad2006/lawn/tree.webp" x="334.291" y="140.507" width="12.948" height="12.948"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="West arc, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M287.343,154.116 c-2.577-11.16,5.668-22.592,18.415-25.535" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M287.343,154.116 c-2.577-11.16,5.668-22.592,18.415-25.535" pathLength="100" stroke-width="6.1132" opacity="1"/>
+        <path class="piece-hit" d="M287.343,154.116 c-2.577-11.16,5.668-22.592,18.415-25.535" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Southwest gathering arc, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M284.467,156.548 c2.889,11.651,13.499,19.046,23.7,16.517" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="0 101" d="M284.467,156.548 c2.889,11.651,13.499,19.046,23.7,16.517" pathLength="100" stroke-width="13.0669" opacity="1"/>
+        <path class="piece-hit" d="M284.467,156.548 c2.889,11.651,13.499,19.046,23.7,16.517" stroke-width="13.0669" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="South straight span, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M333.004 170.551L311.067 175.999" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M333.004 170.551L311.067 175.999" pathLength="100" stroke-width="6.1132" opacity="1"/>
+        <path class="piece-hit" d="M333.004 170.551L311.067 175.999" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Southeast arc, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M351.976,143.552 c3.262,10.979-4.259,22.9-16.799,26.626" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M351.976,143.552 c3.262,10.979-4.259,22.9-16.799,26.626" pathLength="100" stroke-width="6.1132" opacity="1"/>
+        <path class="piece-hit" d="M351.976,143.552 c3.262,10.979-4.259,22.9-16.799,26.626" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Northeast arc, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M366.784,117.704 c-11.482,3.502-18.304,14.49-15.238,24.542" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M366.784,117.704 c-11.482,3.502-18.304,14.49-15.238,24.542" pathLength="100" stroke-width="6.1132" opacity="1"/>
+        <path class="piece-hit" d="M366.784,117.704 c-11.482,3.502-18.304,14.49-15.238,24.542" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Northeast straight span, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M364.64 111.225L339.225 119.499" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M364.64 111.225L339.225 119.499" pathLength="100" stroke-width="6.1132" opacity="1"/>
+        <path class="piece-hit" d="M364.64 111.225L339.225 119.499" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Northwest straight span, lower layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#123D96" fill="none">
+        <path class="piece-rail" d="M335.587 120.744L308.887 127.688" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M335.587 120.744L308.887 127.688" pathLength="100" stroke-width="6.1132" opacity="1"/>
+        <path class="piece-hit" d="M335.587 120.744L308.887 127.688" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Northern upper arc, upper layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#4EC1EF" fill="none">
+        <path class="piece-rail" d="M330.866,121.567 c-6.313,9.556-20.279,11.457-31.195,4.246" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M330.866,121.567 c-6.313,9.556-20.279,11.457-31.195,4.246" pathLength="100" stroke-width="6.1132" opacity=".79"/>
+        <path class="piece-hit" d="M330.866,121.567 c-6.313,9.556-20.279,11.457-31.195,4.246" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Northeast upper arc, upper layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#4EC1EF" fill="none">
+        <path class="piece-rail" d="M332.74,120.272 c6.567-9.384,20.579-10.911,31.297-3.41" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M332.74,120.272 c6.567-9.384,20.579-10.911,31.297-3.41" pathLength="100" stroke-width="6.1132" opacity=".79"/>
+        <path class="piece-hit" d="M332.74,120.272 c6.567-9.384,20.579-10.911,31.297-3.41" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Southern upper straight span, upper layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#4EC1EF" fill="none">
+        <path class="piece-rail" d="M335.546 167.385L316.617 179.737" stroke-width=".45"/>
+        <path class="piece-roof" stroke-dasharray="100 101" d="M335.546 167.385L316.617 179.737" pathLength="100" stroke-width="6.1132" opacity=".79"/>
+        <path class="piece-hit" d="M335.546 167.385L316.617 179.737" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Northwest upper arc, upper layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#4EC1EF" fill="none">
+        <path class="piece-rail" d="M267.082,133.733 c4.816-10.392,18.342-14.357,30.211-8.856" stroke-width=".45"/>
+        <path class="piece-roof" d="M267.082,133.733 c4.816-10.392,18.342-14.357,30.211-8.856" pathLength="100" stroke-width="6.1132" opacity=".79" stroke-dasharray="100 101"/>
+        <path class="piece-hit" d="M267.082,133.733 c4.816-10.392,18.342-14.357,30.211-8.856" stroke-width="8" stroke="transparent"/>
+      </g>
+      <g class="shelter-piece" role="slider" tabindex="0" aria-label="Southeast upper arc, upper layer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% extended" stroke="#4EC1EF" fill="none">
+        <path class="piece-rail" d="M338.665,165.421 c9.456-6.463,23.105-2.946,30.487,7.854" stroke-width=".45"/>
+        <path class="piece-roof" d="M338.665,165.421 c9.456-6.463,23.105-2.946,30.487,7.854" pathLength="100" stroke-width="6.1132" opacity=".79" stroke-dasharray="100 101"/>
+        <path class="piece-hit" d="M338.665,165.421 c9.456-6.463,23.105-2.946,30.487,7.854" stroke-width="8" stroke="transparent"/>
+      </g>
+    </svg>
+  </div>
+</section>
+<script defer src="shelter-model.js"></script>
+<section class="site-study variations" id="the-variations" aria-labelledby="variations-title">
+  <h2 id="variations-title">The Variations</h2>
+  <section class="site-variations" aria-labelledby="park-title">
+    <div class="variation-heading">
+      <h3 id="park-title">Left site · The café park</h3>
+      <ul class="variation-key" aria-label="Plan legend"><li class="dining">Outdoor dining</li><li class="picnic">Picnic</li></ul>
+    </div>
+    <div class="variation-grid">
+      <figure>
+        <a href="assets/lad2006/park-variation-1.webp"><img src="assets/lad2006/park-variation-1.webp" loading="lazy" alt="Café park plan, fully enclosed"></a>
+        <figcaption><h4>Fully enclosed</h4><p>All modules are extended, merging outdoor dining with picnic zones. A highly sheltered environment fosters extended stay and mixed-use activities.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/park-variation-2.webp"><img src="assets/lad2006/park-variation-2.webp" loading="lazy" alt="Café park plan, semi close 1"></a>
+        <figcaption><h4>Semi close 1</h4><p>Only dining shelters are activated. Visitors are guided along this area to eat and linger, while the rest of the site remains open for circulation.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/park-variation-3.webp"><img src="assets/lad2006/park-variation-3.webp" loading="lazy" alt="Café park plan, semi close 2"></a>
+        <figcaption><h4>Semi close 2</h4><p>Only picnic zone shelters are opened, forming intimate shaded pods along the outer edge. The interior remains free and unobstructed.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/park-variation-4.webp"><img src="assets/lad2006/park-variation-4.webp" loading="lazy" alt="Café park plan, fully open"></a>
+        <figcaption><h4>Fully open</h4><p>All modules are retracted, allowing direct circulation from the MRT exit to the site boundary. The site becomes a continuous open-flow path.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/park-variation-5.webp"><img src="assets/lad2006/park-variation-5.webp" loading="lazy" alt="Café park plan, user-controlled layout"></a>
+        <figcaption><h4>User-controlled layout</h4><p>Modules can be selectively deployed based on programs or time of day. The site remains flexible and event-responsive.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="site-variations" aria-labelledby="plaza-title">
+    <div class="variation-heading">
+      <h3 id="plaza-title">Right site · The market plaza</h3>
+      <ul class="variation-key" aria-label="Plan legend"><li class="bazaar">Bazaar</li><li class="booths">Festival booths</li></ul>
+    </div>
+    <div class="variation-grid">
+      <figure>
+        <a href="assets/lad2006/plaza-variation-1.webp"><img src="assets/lad2006/plaza-variation-1.webp" loading="lazy" alt="Market plaza plan, fully enclosed"></a>
+        <figcaption><h4>Fully enclosed</h4><p>Full shelter deployment creates a dense spatial atmosphere for festivals and bazaars, encouraging browsing.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/plaza-variation-2.webp"><img src="assets/lad2006/plaza-variation-2.webp" loading="lazy" alt="Market plaza plan, semi close 1"></a>
+        <figcaption><h4>Semi close 1</h4><p>Only shelters over festival booths are opened. The market remains visible yet less dominant, encouraging interaction.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/plaza-variation-3.webp"><img src="assets/lad2006/plaza-variation-3.webp" loading="lazy" alt="Market plaza plan, semi close 2"></a>
+        <figcaption><h4>Semi close 2</h4><p>Only the seating area shelters are deployed, providing informal gathering space even without events.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/plaza-variation-4.webp"><img src="assets/lad2006/plaza-variation-4.webp" loading="lazy" alt="Market plaza plan, fully open"></a>
+        <figcaption><h4>Fully open</h4><p>All modules are closed. Circulation routes remain, while the sunken zones lose their spatial activation.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/lad2006/plaza-variation-5.webp"><img src="assets/lad2006/plaza-variation-5.webp" loading="lazy" alt="Market plaza plan, user-controlled layout"></a>
+        <figcaption><h4>User-controlled layout</h4><p>Shelter modules can be selectively opened, enabling the site to reconfigure itself.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</section>
+<section class="site-study final-drawings" id="final-drawings" aria-label="Perspective and section">
+  <figure>
+    <figcaption><h2>Perspective</h2></figcaption>
+    <a href="assets/lad2006/perspective-original.svg"><img src="assets/lad2006/perspective.webp" width="2800" height="1876" loading="lazy" alt="View from the café park, with picnickers under a tree and curved shelters extending from the shophouses."></a>
+  </figure>
+  <figure>
+    <figcaption><h2>Section</h2></figcaption>
+    <a href="assets/lad2006/section-original.png"><img src="assets/lad2006/section.webp" width="2800" height="1906" loading="lazy" alt="Site section showing seating beneath the tree, a sunken grassy area, shelters following the terrain, and pop-up stalls."></a>
+  </figure>
+</section>
+</main></body></html>
