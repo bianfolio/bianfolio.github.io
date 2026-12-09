@@ -3,6 +3,7 @@
   const group = document.querySelector('#detail-y2s2');
   const motif = document.querySelector('button[data-term="Y2S2"]');
   const svgNS = 'http://www.w3.org/2000/svg';
+  const projectUrl = 'Project-Page/lad2007.html';
   const cards = [];
   let reverse = false;
   let readyAt = 0;
@@ -30,7 +31,7 @@
       const flight = art.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}],timing);
       try { await flight.finished; sessionStorage.setItem('lad2007-entering','1'); } catch {}
     }
-    location.assign('Project-Page/lad2007.html');
+    location.assign(projectUrl);
   }
   window.addEventListener('pageshow', () => {
     entering = false;
@@ -56,7 +57,10 @@
     wrapper.setAttribute('class', 'zine-entry');
     const article = document.createElement('article');
     const title = document.createElement('h3');
-    title.textContent = 'Rotational Fabric';
+    const titleLink = document.createElement('a');
+    titleLink.href = projectUrl;
+    titleLink.textContent = 'Rotational Fabric';
+    title.append(titleLink);
     const story = document.createElement('p');
     story.textContent = 'The flying apsara brings movement to a still mural, and my design makes room within four fixed walls for the changing rhythms of everyday life.';
     const description = document.createElement('p');

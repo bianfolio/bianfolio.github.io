@@ -18,6 +18,7 @@
   }
   window.addEventListener('pageshow',reset);
   root.addEventListener('click',async event => {
+    if (!event.target.closest('.tpz-scene')) return;
     const link=event.target.closest('.tpz-link');
     if (!link || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();

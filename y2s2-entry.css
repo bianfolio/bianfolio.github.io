@@ -5,6 +5,8 @@
 .zine-entry { pointer-events: none; }
 .zine-entry article { font: 9.58px/1.42 Garamond, Georgia, serif; color: #42352a; }
 .zine-entry h3 { margin: 0 0 .55em; font: bold 17.24px/1.08 Garamond, Georgia, serif; letter-spacing: normal; color: inherit; }
+#detail-y2s2 h3 a { pointer-events: auto; color: inherit; text-decoration: none; }
+#detail-y2s2 h3 a:hover, #detail-y2s2 h3 a:focus-visible { text-decoration: underline; text-underline-offset: .14em; }
 .zine-entry p { text-wrap: pretty; margin: 0; font: inherit; color: inherit; }
 .zine-entry .project-description { max-width: 176px; margin: 1em 0 1.25em; }
 .zine-entry small { display: block; margin-top: .7em; color: #715b4b; font: 8.62px/1.25 Garamond, Georgia, serif; }
