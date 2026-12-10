@@ -89,7 +89,7 @@
           button:focus-visible { outline:3px solid #336998; outline-offset:3px; }
           .visit[aria-expanded="true"]:focus-visible { outline:0; }
           .dialog { position:absolute; bottom:43%; left:10%; width:max-content; max-width:44%; padding:14px 16px; background:#fffaf0; color:#273a32; border:1px solid #b39b7f; border-radius:17px 17px 3px 17px; box-shadow:0 4px 16px #3d322014; font:15px/1.4 system-ui,sans-serif; }
-          .message { margin:0; font:500 clamp(15px,2.7cqw,21px)/1.25 Georgia,serif; text-wrap:pretty; }
+          .message { margin:0; font:500 clamp(15px,2.7cqw,21px)/1.25 Garamond,Georgia,serif; text-wrap:pretty; }
           .actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
           .actions button { min-height:36px; border:1px solid #a7b3a5; padding:4px 12px; border-radius:18px; background:#fffaf0; color:#315148; cursor:pointer; font-size:13px; }
           .actions button:first-child { background:#345746; color:#fffdf4; border-color:#345746; }

@@ -1,0 +1,48 @@
+@font-face {
+  font-family: Garamond;
+  src: url("fonts/Garamond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Garamond;
+  src: url("fonts/Garamond-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.portfolio-link {
+  font: 400 17px/1.35 Garamond, Georgia, serif;
+}
+.scroll-top {
+  width: clamp(54px, 6vw, 90px);
+  height: clamp(48px, 5vw, 75px);
+  padding: 0;
+  box-sizing: border-box;
+}
+.scroll-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.scroll-top-pair {
+  position: fixed;
+  z-index: 5;
+  top: 55%;
+  right: max(4px, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+}
+.scroll-top-pair img {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+.scroll-top-pair .filled { opacity: var(--progress, 0); }
+.scroll-top-pair .fading { opacity: calc(1 - var(--progress, 0)); }
+@media (max-width: 700px) {
+  .scroll-top-pair {
+    top: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+}

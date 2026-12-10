@@ -1,7 +1,6 @@
-@font-face{font-family:Folio;src:url(assets/Garamond-Regular.ttf) format("truetype");font-display:swap}
 :root{--paper:#f8f6ef;--ink:#332f28;--quiet:#645e53;--rule:#c8c1b3;--accent:#804b40;--wash:#efede4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:clamp(17px,1.25vw,21px)/1.48 Folio,Garamond,Georgia,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(17px,1.25vw,21px)/1.48 Garamond,Georgia,serif}
 header,footer{font-size:17px}
 header{padding:16px 5vw;border-bottom:1px solid var(--rule)}
 a,button,input{color:inherit;font:inherit}
@@ -95,3 +94,4 @@ footer{display:flex;justify-content:space-between;padding-block:20px;border-top:
 .model-grid figure{flex-basis:clamp(230px,30vw,450px)}.model-grid img{width:100%;height:clamp(220px,26vw,385px);object-fit:contain}
 .drawn-section{max-width:1050px}
 @media(max-width:760px){.sketchbook{grid-template-columns:1fr;gap:18px}.model-grid figure{flex-basis:76%}}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

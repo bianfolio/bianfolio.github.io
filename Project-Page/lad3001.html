@@ -12,14 +12,15 @@ if (['', '#top', '#transects'].includes(location.hash) && !matchMedia('(prefers-
 }
 </script>
 <link rel="preload" as="image" href="assets/steps/ridge-profile.webp">
-<link rel="stylesheet" href="project.css?v=37544cc6c5"><script defer src="project.js"></script><script defer src="assets/transect.js?v=02607f648a"></script></head>
+<link rel="stylesheet" href="project.css?v=74b8963b5e"><script defer src="project.js"></script><script defer src="assets/transect.js?v=02607f648a"></script><link rel="stylesheet" href="../assets/portfolio.css">
+</head>
 <body id="top"><section id="transect-track" aria-label="Interactive Combined Transects" hidden><div class="stage"><div id="view" aria-label="Six-step reading of the combined transects"><svg id="ridge-preview" viewBox="224.925 0 3947.075 856.167" aria-hidden="true"><svg id="ridge-opening" x="369" y="56" xmlns="http://www.w3.org/2000/svg" width="3768" height="744" viewBox="0 0 3768 744">
 <title>Ridge history at 1:1000</title>
 
 <defs><clipPath id="history-caption"><rect id="wipe" width="3768" height="744"/></clipPath></defs>
 <image x="0" y="339" width="3768" height="405" href="assets/steps/ridge-profile.webp"/><g clip-path="url(#history-caption)"><image x="9" y="0" width="3754" height="632" href="assets/steps/ridge-history.webp"/></g></svg></svg><div id="board"></div></div>
 <div class="stage-bar"><span id="status" aria-live="polite"></span><span id="hint">Scroll to follow the drawing ↓</span><nav id="steps-nav" aria-label="Choose a transect step"></nav><button id="show-full" type="button">View full drawing</button></div></div>
-</section><header class="mast"><a href="../index.html#works">← Portfolio</a></header>
+</section><header class="mast"><a class="portfolio-link" href="../index.html#works">← Portfolio</a></header>
 <main><section id="transects" class="station">
 <header class="section-head"><h2 tabindex="-1">Combined Transects</h2><p>Begin with the history of the ridge. Follow the paths down through the sections to the forest platform and the isolated bungalow.</p></header>
 <figure class="final-board"><a href="assets/combined-transects.webp?v=d78dfbed31" target="_blank" aria-label="Open the full-resolution combined transects"><img width="4172" height="2947" src="assets/combined-transects.webp?v=d78dfbed31" alt="Complete combined transects showing ridge history, connected paths, the outpost and the bungalow"></a><figcaption><div><button id="replay" type="button">Replay</button><a href="#introduction">Project introduction ↓</a></div></figcaption></figure>
@@ -80,7 +81,7 @@ if (['', '#top', '#transects'].includes(location.hash) && !matchMedia('(prefers-
 <div id="encounters" class="sequence"><h3>A Sequence of Encounters</h3>
 <div class="scene-grid"><div><button class="perspective" aria-haspopup="dialog" aria-label="Enter Glimpse"><img id="perspective-image" src="assets/encounter-1.webp" alt="Glimpse" loading="lazy"><span aria-hidden="true">⤢</span></button>
 <div class="scene-caption"><strong id="scene-name">Glimpse</strong><span id="counter">1 / 6</span></div></div>
-<div id="filmstrip" role="group" aria-label="Scroll through the six encounters"></div></div></div></section></main><button type="button" id="return-top" aria-label="Back to top" title="Back to top">
+<div id="filmstrip" role="group" aria-label="Scroll through the six encounters"></div></div></div></section></main><button type="button" id="return-top" class="scroll-top" aria-label="Back to top" title="Back to top">
 <img class="lotus-stem" src="assets/lotus-stem.webp" alt=""><img class="lotus-bloom" src="assets/lotus-bloom.webp" alt=""></button><dialog id="immersive" aria-labelledby="immersive-title">
 <div id="scene-viewport"><div id="scene-surface" aria-hidden="true"></div></div>
 <button id="close-scene" aria-label="Close scene">Close ×</button><div class="immersive-caption"><strong id="immersive-title"></strong><span>Drag to look around</span></div></dialog></body></html>

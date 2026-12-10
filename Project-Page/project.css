@@ -1,5 +1,3 @@
-@font-face{font-family:Garamond;src:local("Garamond"),url("assets/fonts/Garamond-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Garamond;src:local("Garamond Bold"),url("assets/fonts/Garamond-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
 :root {
   --paper:#f8f5ee; --ink:#342d24; --muted:#685d50; --line:#d8cdbd; --red:#81483b;
   --edge:clamp(20px,5vw,80px); --space:clamp(64px,7.5vw,112px); --gutter:clamp(22px,4vw,64px);
@@ -172,8 +170,8 @@ html.resolving-transect{overflow:hidden}
 #scene-surface img{position:absolute;inset:0;object-position:var(--focus,50%) 50%}
 #scene-surface .near{transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),0);will-change:transform}
 main{padding-bottom:clamp(54px,6vw,96px)}
-#return-top{position:fixed;z-index:12;right:max(4px,env(safe-area-inset-right));top:55%;transform:translateY(-50%);width:clamp(46px,4.5vw,76px);height:auto;min-height:44px;aspect-ratio:1.65;display:grid;place-items:center;padding:2px;isolation:isolate}
-#return-top img{grid-area:1/1;width:100%;height:auto;pointer-events:none}
+#return-top{position:fixed;z-index:12;right:max(4px,env(safe-area-inset-right));top:55%;transform:translateY(-50%);display:grid;place-items:center;isolation:isolate}
+#return-top img{grid-area:1/1;pointer-events:none}
 #return-top .lotus-stem{opacity:var(--stem,1)}
 #return-top .lotus-bloom{opacity:var(--bloom,0);mask-image:radial-gradient(ellipse at 50% 98%,black var(--grown,0%),transparent var(--tip,0%))}
 @media(max-width:700px){#return-top{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none}}

@@ -243,18 +243,3 @@
   document.querySelector('#reset').addEventListener('click',()=>{closeMenu();animate('half',0);for(const k of keys)animate(k,0);});
   new ResizeObserver(resize).observe(field);sync();resize();
 })();
-
-// Both drawings share the same canvas, so their outlines stay registered.
-(() => {
-  const icon = document.querySelector('.diary-return');
-  function paint() {
-    const travel = document.documentElement.scrollHeight - innerHeight;
-    const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, travel)));
-    icon.style.setProperty('--progress', progress);
-  }
-  addEventListener('scroll', paint, {passive: true});
-  addEventListener('pageshow', paint);
-  addEventListener('resize', paint);
-  new ResizeObserver(paint).observe(document.body);
-  paint();
-})();

@@ -1,5 +1,4 @@
-@font-face{font-family:Folio;src:url(assets/fonts/Garamond-Regular.ttf)}@font-face{font-family:Folio;src:url(assets/fonts/Garamond-Bold.ttf);font-weight:700}
-:root{--paper:#f8f5ee;--ink:#42352a;--rule:#d8cebd;--sage:#b5beb5;--edge:clamp(18px,4vw,76px);font:18px/1.3 Folio,Garamond,Georgia,serif;color:var(--ink);background:var(--paper)}
+:root{--paper:#f8f5ee;--ink:#42352a;--rule:#d8cebd;--sage:#b5beb5;--edge:clamp(18px,4vw,76px);font:18px/1.3 Garamond,Georgia,serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 figure,p,h1,h2{margin:0}a,button{color:inherit;font:inherit}a{text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #80563e;outline-offset:3px}
 header,footer{display:flex;justify-content:space-between;align-items:center;padding:0 var(--edge);gap:1em}header{min-height:3.6rem;border-bottom:1px solid var(--rule);font-size:.92rem}footer{min-height:4.2rem;border-top:1px solid var(--rule)}

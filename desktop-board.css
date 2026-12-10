@@ -181,12 +181,12 @@
   top: 50%;
   right: max(env(safe-area-inset-right), clamp(.5rem, 2.4vw, 2.75rem));
   transform: translateY(-50%);
-  width: clamp(46px, 8vw, 108px);
+
   min-height: 44px;
   display: grid;
   place-items: center;
 }
-.back-to-top img { width: 100%; height: auto; grid-area: 1 / 1; pointer-events: none; }
+.back-to-top img { grid-area: 1 / 1; pointer-events: none; }
 .lotus-outline { opacity: calc(1 - var(--bloom, 0)); }
 .lotus-bloom {
   opacity: var(--bloom, 0);
