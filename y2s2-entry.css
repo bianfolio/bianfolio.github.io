@@ -2,19 +2,6 @@
 #detail-y2s2[aria-hidden="false"] .zine-entry article { animation: unfold-entry .5s .1s both; }
 @keyframes unfold-entry { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 /* The 595.276-unit desktop board scales to the 1440 px Illustrator layout. */
-.home #works-title {
-  inset: -13.5cqw auto auto 5%;
-  width: auto;
-  height: auto;
-  margin: 0;
-  overflow: visible;
-  clip-path: none;
-  white-space: nowrap;
-  color: #8e8578;
-  font: 400 3.75cqw/1.08 Garamond, Georgia, serif;
-  letter-spacing: -.04em;
-}
-@media (min-width:761px) { .home #works { scroll-margin-top: 16cqw; } }
 .board-works { overflow: visible; }
 .zine-entry { pointer-events: none; }
 .zine-entry article {
@@ -51,15 +38,6 @@
   pointer-events: auto;
 }
 @media (max-width:760px) {
-  .home #works { padding-top: calc(var(--route-padding, 24.6vw) + 9cqw); }
-  .home #works-title {
-    top: calc(var(--route-padding, 24.6vw) + 4cqw);
-    left: 6%;
-    transform: translateY(-80%);
-    width: 6.2em;
-    white-space: normal;
-    font-size: 6.3cqw;
-  }
   .zine-entry article { --entry-gap: 4.5px; --title-gap: 7px; font-size: 10.75px; line-height: 1.32; }
   .zine-entry h3 { font-size: 17px; }
   .zine-entry small { font-size: 9.5px; }
