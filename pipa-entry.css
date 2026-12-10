@@ -1,18 +1,4 @@
-#detail-y2s1[aria-hidden=true] {visibility:hidden;}
-#detail-y2s1[aria-hidden=false] article {animation:pipa-open .48s ease-out both;}
-@keyframes pipa-open {from{opacity:0;transform:translateX(5px)}to{opacity:1;transform:none}}
-.pipa-entry {pointer-events:none;}
-.pipa-entry article {font:9.58px/1.42 Garamond,Georgia,serif;color:#42352a;}
-.pipa-entry h3 {width:max-content;max-width:100%;margin:0 0 .55em;font:bold 17.24px/1.08 Garamond,Georgia,serif;letter-spacing:normal;color:inherit;}
-.pipa-entry article p {font:inherit;color:inherit;text-wrap:pretty;}
-.pipa-entry small {display:block;margin-top:.7em;color:#715b4b;font:8.62px/1.25 Garamond,Georgia,serif;}
-.pipa-entry h3 a {pointer-events:auto;color:inherit;text-decoration:none;}
-.pipa-entry h3 a:hover,.pipa-entry h3 a:focus-visible {text-decoration:underline;text-underline-offset:.14em;}
-.pipa-entry article p {margin:1.25em 0 0;max-width:180px;}
-@media(max-width:760px){
- .pipa-entry article {font-size:10px;}
- .pipa-entry h3 {max-width:80px;font-size:16px;}
- .pipa-entry small {font-size:8px;}
- .pipa-entry article p {margin:.65em 0 0;}
-}
-@media(prefers-reduced-motion:reduce){#detail-y2s1[aria-hidden=false] article{animation:none;}}
+#detail-y2s1[aria-hidden=true] { visibility: hidden; }
+#detail-y2s1[aria-hidden=false] article { animation: pipa-open .48s ease-out both; }
+@keyframes pipa-open { from { opacity: 0; transform: translateX(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion:reduce) { #detail-y2s1[aria-hidden=false] article { animation: none; } }

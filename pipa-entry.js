@@ -5,7 +5,7 @@
   for (const frame of group.children) {
     const mobile = frame.classList.contains('mobile-frames');
     const wrapper = document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
-    const [x,y,width,height] = mobile ? [249,643,134,164] : [215,1295,184,130];
+    const [x,y,width,height] = mobile ? [249,621,134,190] : [215,1304,180,143];
     for (const [key,value] of Object.entries({x,y,width,height})) wrapper.setAttribute(key,value);
     wrapper.classList.add('pipa-entry','zine-entry');
     const article = document.createElement('article');
@@ -17,7 +17,7 @@
     const copy = document.createElement('p');
     copy.textContent = 'In Dunhuang, the pipa plays in harmony with other strings. In Holland Village, each fold of a canopy balances sun and shade, making room to walk, gather and dine outdoors.';
     const term = document.createElement('small');
-    term.textContent = 'Y2S1 · LAD2006';
+    term.textContent = 'Holland Village, Singapore · NUSY2S1 · LAD2006';
     article.append(title,copy,term);
     wrapper.append(article);
     frame.replaceChildren(wrapper);

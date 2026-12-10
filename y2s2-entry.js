@@ -50,9 +50,9 @@
     const wrapper = document.createElementNS(svgNS, 'foreignObject');
     wrapper.setAttribute('x', slot.getAttribute('x'));
     // Leave clearance above the lower bend of the mobile ribbon.
-    const topInset = frame.classList.contains('mobile-frames') ? 24 : 0;
-    wrapper.setAttribute('y', Number(firstLine.getAttribute('y')) - topInset);
-    wrapper.setAttribute('width', frame.classList.contains('mobile-frames') ? 175 : 217);
+    const mobile = frame.classList.contains('mobile-frames');
+    wrapper.setAttribute('y', Number(firstLine.getAttribute('y')) + (mobile ? -31 : 5));
+    wrapper.setAttribute('width', mobile ? 166 : 160);
     wrapper.setAttribute('height', '345');
     wrapper.setAttribute('class', 'zine-entry');
     const article = document.createElement('article');
@@ -67,7 +67,7 @@
     description.className = 'project-description';
     description.textContent = 'This project turns vacant public rental flats at Limbang Meadow into rooms the whole block can share.';
     const caption = document.createElement('small');
-    caption.textContent = 'Y2S2 · LAD2007';
+    caption.textContent = 'Limbang Meadow, Singapore · NUSY2S2 · LAD2007';
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'zine-card';
