@@ -99,6 +99,7 @@ figcaption{color:var(--muted);padding-top:8px}
 .scene-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:clamp(16px,5vw,90px);align-items:start}
 .perspective{position:relative;width:100%;display:block;padding:0;cursor:zoom-in;background:#211f18}
 .perspective img{width:100%;aspect-ratio:1.414;object-fit:contain}
+.enter-scene{position:absolute;inset:0;width:100%;cursor:zoom-in}
 .perspective span{position:absolute;right:12px;bottom:10px;background:#211f18b8;color:white;padding:0 8px;font-size:22px}
 .scene-caption{padding-top:8px}.scene-caption strong{font-size:1.4em}
 #filmstrip{height:var(--rail-height, min(48vw,620px));overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#897865 transparent;position:relative}
@@ -181,3 +182,36 @@ main{padding-bottom:clamp(54px,6vw,96px)}
 
 /* The animation transfers reading focus to this heading. */
 #transects h2[tabindex="-1"]:focus { outline: none; }
+
+.mobile-studio { display:none; }
+@media (max-width:700px) {
+  /* Align each text block with the full drawing or the outer edges of its grid. */
+  :root {
+    --edge:clamp(16px,5.13vw,32px);
+    --space:clamp(44px,13.3vw,66px);
+    --heading-gap:14px;
+    --drawing-gap:20px;
+  }
+  .mobile-studio { display:block; text-align:right; font-size:14px; }
+  .mast { gap:12px; }
+  #introduction .eyebrow, #replay, .enter-scene { display:none; }
+  #transects { margin-top:18px; }
+  .section-head, #nodes .section-head {
+    gap:var(--heading-gap);
+    margin-bottom:var(--drawing-gap);
+  }
+  .section-head h2, .sequence h3 { font-size:24px; line-height:1.2; }
+  #transects h2 { font-size:36px; }
+  .section-head p, #traces .section-head p {
+    max-width:none; font-size:16px; line-height:1.53; text-wrap:wrap;
+  }
+  #nodes .section-head p { margin-top:var(--heading-gap); }
+  #introduction h1 { margin:0 0 26px; font-size:28px; line-height:1.48; }
+  .intro-prose { max-width:none; font-size:14px; line-height:1.78; row-gap:1em; }
+  .introduction { gap:var(--drawing-gap); }
+  .phrase-ending { white-space:normal; }
+  .archive { margin:0; }
+  .archive figcaption { font-size:12px; }
+  .sequence h3 { margin-bottom:var(--drawing-gap); }
+  .perspective { cursor:auto; }
+}

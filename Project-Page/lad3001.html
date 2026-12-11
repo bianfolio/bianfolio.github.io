@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Where We Retreat, Forests Return · LAD3001</title>
 <script>
-if (['', '#top', '#transects'].includes(location.hash) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (matchMedia('(min-width: 701px)').matches && ['', '#top', '#transects'].includes(location.hash) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const classes = document.documentElement.classList;
   classes.add('reading-transect', 'starting-transect');
   // If initialization fails, keep the complete drawing and article accessible.
@@ -11,19 +11,23 @@ if (['', '#top', '#transects'].includes(location.hash) && !matchMedia('(prefers-
   }, {once:true});
 }
 </script>
-<link rel="preload" as="image" href="assets/steps/ridge-profile.webp">
-<link rel="stylesheet" href="project.css?v=74b8963b5e"><script defer src="project.js"></script><script defer src="assets/transect.js?v=02607f648a"></script><link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="preload" as="image" media="(min-width: 701px)" href="assets/steps/ridge-profile.webp">
+<link rel="stylesheet" href="project.css?v=cb8b6d8063"><script defer src="project.js?v=da1005ffb8"></script><script defer src="assets/transect.js?v=0de71606e3"></script><link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body id="top"><section id="transect-track" aria-label="Interactive Combined Transects" hidden><div class="stage"><div id="view" aria-label="Six-step reading of the combined transects"><svg id="ridge-preview" viewBox="224.925 0 3947.075 856.167" aria-hidden="true"><svg id="ridge-opening" x="369" y="56" xmlns="http://www.w3.org/2000/svg" width="3768" height="744" viewBox="0 0 3768 744">
 <title>Ridge history at 1:1000</title>
 
 <defs><clipPath id="history-caption"><rect id="wipe" width="3768" height="744"/></clipPath></defs>
-<image x="0" y="339" width="3768" height="405" href="assets/steps/ridge-profile.webp"/><g clip-path="url(#history-caption)"><image x="9" y="0" width="3754" height="632" href="assets/steps/ridge-history.webp"/></g></svg></svg><div id="board"></div></div>
+<image x="0" y="339" width="3768" height="405" data-src="assets/steps/ridge-profile.webp"/><g clip-path="url(#history-caption)"><image x="9" y="0" width="3754" height="632" data-src="assets/steps/ridge-history.webp"/></g></svg></svg><script>
+if (matchMedia('(min-width: 701px)').matches) {
+  for (const image of document.querySelectorAll('#ridge-opening image')) image.setAttribute('href', image.dataset.src);
+}
+</script><div id="board"></div></div>
 <div class="stage-bar"><span id="status" aria-live="polite"></span><span id="hint">Scroll to follow the drawing ↓</span><nav id="steps-nav" aria-label="Choose a transect step"></nav><button id="show-full" type="button">View full drawing</button></div></div>
-</section><header class="mast"><a class="portfolio-link" href="../index.html#works">← Portfolio</a></header>
+</section><header class="mast"><a class="portfolio-link" href="../index.html#works">← Portfolio</a><span class="mobile-studio eyebrow">Kent Ridge, Singapore · LAD3001</span></header>
 <main><section id="transects" class="station">
 <header class="section-head"><h2 tabindex="-1">Combined Transects</h2><p>Begin with the history of the ridge. Follow the paths down through the sections to the forest platform and the isolated bungalow.</p></header>
-<figure class="final-board"><a href="assets/combined-transects.webp?v=d78dfbed31" target="_blank" aria-label="Open the full-resolution combined transects"><img width="4172" height="2947" src="assets/combined-transects.webp?v=d78dfbed31" alt="Complete combined transects showing ridge history, connected paths, the outpost and the bungalow"></a><figcaption><div><button id="replay" type="button">Replay</button><a href="#introduction">Project introduction ↓</a></div></figcaption></figure>
+<figure class="final-board"><a href="assets/combined-transects.webp?v=d78dfbed31" target="_blank" aria-label="Open the full-resolution combined transects"><picture><source media="(max-width: 700px)" srcset="assets/combined-transects-mobile.webp"><img width="4172" height="2947" src="assets/combined-transects.webp?v=d78dfbed31" alt="Complete combined transects showing ridge history, connected paths, the outpost and the bungalow"></picture></a><figcaption><div><button id="replay" type="button">Replay</button><a href="#introduction">Project introduction ↓</a></div></figcaption></figure>
 </section>
 <section id="introduction" class="station introduction" aria-labelledby="project-name">
 <div class="intro-copy"><header class="intro-heading"><p class="eyebrow">Kent Ridge, Singapore · LAD3001</p>
@@ -79,7 +83,7 @@ if (['', '#top', '#transects'].includes(location.hash) && !matchMedia('(prefers-
 <div class="paired-plates"><figure><img loading="lazy" src="assets/bungalow.webp" alt="Section through the bungalows and forest edge"><figcaption>Bungalow–forest interface · 1:20</figcaption></figure>
 <figure id="outpost"><img loading="lazy" src="assets/outpost.webp" alt="Section through the ancillary outpost and viewing platform"><figcaption>Ancillary Outpost · 1:50</figcaption></figure></div></div>
 <div id="encounters" class="sequence"><h3>A Sequence of Encounters</h3>
-<div class="scene-grid"><div><button class="perspective" aria-haspopup="dialog" aria-label="Enter Glimpse"><img id="perspective-image" src="assets/encounter-1.webp" alt="Glimpse" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="scene-grid"><div><div class="perspective"><picture><source id="mobile-encounter" media="(max-width: 700px)" srcset="assets/encounters/1-mobile.webp"><img id="perspective-image" src="assets/encounter-1.webp" alt="Glimpse" loading="lazy"></picture><button class="enter-scene" type="button" aria-haspopup="dialog" aria-label="Enter Glimpse"><span aria-hidden="true">⤢</span></button></div>
 <div class="scene-caption"><strong id="scene-name">Glimpse</strong><span id="counter">1 / 6</span></div></div>
 <div id="filmstrip" role="group" aria-label="Scroll through the six encounters"></div></div></div></section></main><button type="button" id="return-top" class="scroll-top" aria-label="Back to top" title="Back to top">
 <img class="lotus-stem" src="assets/lotus-stem.webp" alt=""><img class="lotus-bloom" src="assets/lotus-bloom.webp" alt=""></button><dialog id="immersive" aria-labelledby="immersive-title">

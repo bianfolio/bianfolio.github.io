@@ -1,4 +1,5 @@
 (() => {
+const phone=matchMedia('(max-width: 700px)');
 const prefersQuiet=matchMedia('(prefers-reduced-motion:reduce)');
 function changeDrawing(img,file,alt,full='',onApply){
   const path='assets/'+file+'.webp';
@@ -125,29 +126,41 @@ phases.forEach(([name],i)=>control(forestOptions,name,()=>phase(i)));phase(0);
 const views=['Glimpse','Recognise','Approach','Touch','Recede','Orient'];
 const film=document.getElementById('filmstrip'),preview=document.querySelector('.perspective');
 const img=document.getElementById('perspective-image'),sceneName=document.getElementById('scene-name');
+const enterScene=preview.querySelector('.enter-scene');
+const mobileSource=document.getElementById('mobile-encounter');
 const buttons=views.map((name,i)=>{
   const b=control(film,'',()=>choose(i));
   const thumb=new Image();thumb.src='assets/encounters/'+(i+1)+'-thumb.webp';thumb.alt='';thumb.loading='lazy';
   b.append(thumb);b.setAttribute('aria-label',name);return b;
 });
 let current=-1,target=null,settleTimer;
-function select(i){
-  if(i===current)return;
+function select(i,refresh=false){
+  if(i===current && !refresh)return;
   current=i;
   const name=views[i];
-  changeDrawing(img,'encounter-'+(i+1),name+' at the ancillary outpost','assets/encounters/'+(i+1)+'-full.webp');
-  preview.setAttribute('aria-label','Enter '+name);
+  const alt=name+' at the ancillary outpost';
+  mobileSource.srcset='assets/encounters/'+(i+1)+'-mobile.webp';
+  if(phone.matches){
+    delete img.dataset.pending;
+    img.alt=alt;
+  }else{
+    changeDrawing(img,'encounter-'+(i+1),alt,'assets/encounters/'+(i+1)+'-full.webp');
+  }
+  enterScene.setAttribute('aria-label','Enter '+name);
   sceneName.textContent=name;document.getElementById('counter').textContent=(i+1)+' / '+views.length;
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
 }
 const maxScroll=()=>Math.max(0,film.scrollHeight-film.clientHeight);
 function choose(i,smooth=true){
-  target=i;select(i);
+  select(i);
+  if(phone.matches)return;
+  target=i;
   const top=maxScroll()*i/(views.length-1);
   if(Math.abs(top-film.scrollTop)<1){target=null;return}
   film.scrollTo({top,behavior:smooth&&!prefersQuiet.matches?'smooth':'instant'});
 }
 film.addEventListener('scroll',()=>{
+  if(phone.matches)return;
   if(target===null && maxScroll())select(Math.round(film.scrollTop/maxScroll()*(views.length-1)));
   clearTimeout(settleTimer);settleTimer=setTimeout(()=>{target=null},150);
 },{passive:true});
@@ -156,7 +169,7 @@ film.addEventListener('keydown',e=>{
   if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
   e.preventDefault();
   const i=e.key==='Home'?0:e.key==='End'?views.length-1:Math.max(0,Math.min(views.length-1,current+(e.key==='ArrowUp'?-1:1)));
-  buttons[i].focus({preventScroll:true});choose(i);
+  buttons[i].focus({preventScroll:!phone.matches});choose(i);
 });
 select(0);
 new ResizeObserver(()=>{
@@ -227,7 +240,12 @@ function showArtwork(){
   });
 }
 prefersQuiet.addEventListener('change',()=>{if(dialog.open){release();showArtwork()}});
-preview.onclick=()=>{
+phone.addEventListener('change',()=>{
+  if(phone.matches && dialog.open)dialog.close();
+  select(current,true);
+});
+enterScene.onclick=()=>{
+  if(phone.matches)return;
   showArtwork();
   document.getElementById('immersive-title').textContent=views[current];
   dialog.showModal();scheduleLook();
@@ -282,7 +300,7 @@ dialog.onclose=()=>{
   cancelAnimationFrame(frame);frame=0;lastTime=0;drag=null;
   for(const axis of [yaw,pitch]){axis.target=axis.value=axis.speed=0}
   surface.style.transform="none";
-  viewport.classList.remove('dragging');preview.focus({preventScroll:true});
+  viewport.classList.remove('dragging');if(!phone.matches)enterScene.focus({preventScroll:true});
 };
 const returnTop=document.getElementById('return-top');
 const opening=document.getElementById('transect-track');

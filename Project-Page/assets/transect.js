@@ -1,3 +1,12 @@
+(() => {
+const phone = matchMedia('(max-width: 700px)');
+let initialized = false;
+function init(autoStart) {
+  if (initialized || phone.matches) return;
+  initialized = true;
+  for (const image of document.querySelectorAll('#ridge-opening image')) {
+    if (!image.hasAttribute('href')) image.setAttribute('href', image.dataset.src);
+  }
 const records=[{"step":1,"file":"assets/steps/01-history.svg","x":369,"y":56,"width":3768,"height":744},{"step":2},{"step":3,"file":"assets/steps/03-vegetation-and-upper-outpost.webp","x":0,"y":741,"width":4172,"height":1578},{"step":4,"file":"assets/steps/04-forest-platform.webp","x":2119,"y":1436,"width":2053,"height":918},{"step":5,"file":"assets/steps/05-isolated-bungalow.svg?v=71c6ddf8d9","x":0,"y":1998,"width":1834,"height":880},{"step":6,"file":"assets/steps/06-final-bungalow.webp","x":1995,"y":2353,"width":2177,"height":542}];
 const pathLayers=[{"file":"assets/steps/path-1.webp","x":1137,"y":565,"width":2477,"height":995,"step":2,"foreground":false},{"file":"assets/steps/path-2.webp","x":834,"y":1527,"width":1313,"height":701,"step":4,"foreground":false},{"file":"assets/steps/path-2-foreground.webp","x":1490,"y":2208,"width":257,"height":114,"step":4,"foreground":true},{"file":"assets/steps/path-3.webp","x":1466,"y":2221,"width":857,"height":567,"step":6,"foreground":false},{"file":"assets/steps/path-3-foreground.webp","x":1490,"y":2228,"width":365,"height":304,"step":6,"foreground":true}];
 const pathUnderlay={"file":"assets/steps/vegetation-under-path.webp","x":837,"y":1536,"width":1307,"height":403};
@@ -144,5 +153,17 @@ document.getElementById('show-full').onclick=freeze;
 document.getElementById('replay').onclick=play;
 addEventListener('resize',()=>{if(!track.hidden)camera()});
 reduced.addEventListener('change',()=>{if(reduced.matches)freeze()});
-if(!reduced.matches && ['', '#top','#transects'].includes(location.hash))play();
+if(autoStart && !reduced.matches && ['', '#top','#transects'].includes(location.hash))play();
 
+
+  phone.addEventListener('change', () => {
+    if (phone.matches && !track.hidden) {
+      track.hidden = true;
+      track.classList.remove('resolving');
+      document.documentElement.classList.remove('reading-transect','starting-transect','resolving-transect');
+    }
+  });
+}
+init(true);
+phone.addEventListener('change', () => init(false));
+})();
