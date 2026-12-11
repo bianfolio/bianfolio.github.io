@@ -38,10 +38,15 @@
   pointer-events: auto;
 }
 @media (max-width:760px) {
-  .zine-entry article { --entry-gap: 4.5px; --title-gap: 7px; font-size: 10.75px; line-height: 1.32; }
-  .zine-entry h3 { font-size: 17px; }
-  .zine-entry small { font-size: 9.5px; }
-  .tpz-copy h3 span { text-align: left; }
+  /* Sizes are in the 390-unit mobile board, matching the revised type proof. */
+  .zine-entry article { --entry-gap: 6px; --title-gap: 8px; font-size: 8px; line-height: 1.775; }
+  .zine-entry h3 { font-size: 14px; line-height: 16px; }
+  .zine-entry h3 a { display: inline-block; transform: scaleX(1.2); transform-origin: left; }
+  .tpz-copy h3 span { display: inline; }
+  .zine-entry p { width: 94.34%; transform: scaleX(1.06); transform-origin: left; }
+  .zine-entry small { margin-top: 4px; font-size: 8px; line-height: 1.48; }
+  .fig-entry p { max-width: 153px; }
+  .pipa-entry p { max-width: 130px; }
 }
 .zine-card img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(1);transition:transform .24s .24s ease-out}
 .zine-card .back,.zine-card.reverse .front {transform:scaleX(0);transition:transform .24s ease-in}

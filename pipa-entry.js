@@ -5,7 +5,7 @@
   for (const frame of group.children) {
     const mobile = frame.classList.contains('mobile-frames');
     const wrapper = document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
-    const [x,y,width,height] = mobile ? [249,621,134,190] : [215,1304,180,143];
+    const [x,y,width,height] = mobile ? [240,632,142,190] : [215,1304,180,143];
     for (const [key,value] of Object.entries({x,y,width,height})) wrapper.setAttribute(key,value);
     wrapper.classList.add('pipa-entry','zine-entry');
     const article = document.createElement('article');

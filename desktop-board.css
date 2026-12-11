@@ -257,7 +257,12 @@
     display: grid;
     align-content: center;
   }
-  .home #professional-practice { margin-top: clamp(4rem, 25vw, 7rem); }
+  .home #professional-practice {
+    margin-top: clamp(4rem, 25vw, 7rem);
+    position: relative;
+    top: clamp(-2.4rem, -8vw, -1.6rem);
+  }
+  .home .intro-copy h1 em { position: relative; top: -.05em; }
   .home .history-row > h2 + div { align-content: start; }
   .home #professional-practice .atelier-entry { max-width: 52.8vw; }
   .home .history-row h2 { font-size: 1.75rem; }
@@ -296,7 +301,7 @@
     --art-size: 102.2727%; --art-left: -0.4735%; --art-top: -0.9470%;
   }
   .project-icon[data-term="Y2S1"] {
-    --mobile-x: 54.74086%; --mobile-y: 71.04560%;
+    --mobile-x: 51.85%; --mobile-y: 70.54%;
     --art-size: 101.5038%; --art-left: -0.9398%; --art-top: -1.1278%;
   }
   .project-icon[data-term="Y1S1"] {
