@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Rotational Fabric · LAD2007</title>
-  <link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="timeline.css"><link rel="stylesheet" href="comic.css">
-  <script defer src="timeline.js"></script><script defer src="comic.js"></script><script defer src="rooms.js"></script>
+  <link rel="stylesheet" href="rooms.css?v=mobile-reader-1"><link rel="stylesheet" href="timeline.css"><link rel="stylesheet" href="comic.css">
+  <script defer src="timeline.js"></script><script defer src="comic.js"></script><script defer src="rooms.js?v=mobile-reader-1"></script>
 <link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body>
@@ -23,14 +23,16 @@
             <p>Once, this place held open grounds where children played and elderly gathered. Today, those spaces have been replaced by rental flats. In the name of survival, spaces for living have overtaken spaces for life. What remains is a corridor of passing, where children wander without play, and the elderly sit without purpose. This condition reflects a quiet form of inequality: not the lack of housing, but the loss of everyday joy. It is both ironic and unsettling, like a life where survival replaces all forms of leisure. Through community engagement, however, a different layer emerges. Regardless of age, gender, or social background, the desire for novelty, vibrancy, and pride remains constant.</p>
             <p>Residents do not merely want functionality; they long for spaces that feel alive, expressive, even iconic, places they can identify with and feel proud of. This project proposes a time‑based spatial system that reclaims what was once lost. Instead of permanent demolition or rebuilding, vacant units are gradually converted into shared rooms: quiet, social, and therapeutic, managed initially by community organisations. Over time, as more units become available, the network expands, introducing diverse programs and additional partners. In the long term, selected spaces may open to external groups through curated access, while maintaining a balance by returning certain units back to housing. Rather than fixing space, Rotational Fabric allows it to evolve, reweaving living, care, and community over time.</p>
           </div>
+          <button type="button" class="mobile-next phone-only" aria-label="Next page: Building facade and perspective">→</button>
           <p class="instruction">Scroll to explore the rooms</p>
         </div>
         <div class="perspectives" hidden></div>
       </div>
-      <div class="building"><div class="plate-holder"><figure class="elevation"><img src="assets/rooms/elevation.jpg" alt="Block 536 elevation showing the six room programmes across the residential floors"><svg viewBox="0 0 838 990" aria-hidden="true"></svg></figure></div><span class="drawing-caption">Block 536 · Elevation</span></div>
+      <div class="building"><nav class="elevation-picker phone-only" aria-label="Select an elevation"></nav><div class="plate-holder"><figure class="elevation"><img src="assets/rooms/elevation.jpg" alt="Block 536 elevation showing the six room programmes across the residential floors"><svg viewBox="0 0 838 990" aria-hidden="true"></svg></figure></div><span class="drawing-caption">Block 536 · Elevation</span></div>
     </section>
     <section class="board" aria-label="Complete design board"><a href="assets/rooms/board.jpg" title="Open the full-resolution board"><img src="assets/rooms/board.jpg" alt="The Rooms. Complete original board with six perspectives, room names and the annotated Block 536 elevation."></a></section>
     <section class="timeline" aria-label="Timeline" inert>
+      <nav class="year-picker phone-only" aria-label="Select a timeline stage"></nav>
       <article class="phase">
         <div class="phase-main">
           <div class="phase-text"><p class="phase-label">Timeline</p><div class="descriptions"></div></div>
@@ -48,10 +50,12 @@
       </button>
     </section>
     <section class="board-archive" aria-label="Original board gallery" hidden>
+      <nav class="panel-picker phone-only" aria-label="Select a full panel"></nav>
       <div class="archive-track"></div>
     </section>
   </main>
   <footer>
+    <nav class="section-picker phone-only" aria-label="Project sections"></nav>
     <span class="section-name">The Rooms</span>
     <nav class="view-nav" aria-label="Select a view"></nav>
     <nav class="comic-controls" aria-label="Read the comic" hidden>

@@ -16,6 +16,41 @@ const labels=['Elevation', ...rooms.map(room=>room.name), 'Full board', ...timel
 const comicStart=labels.length;
 const archiveStart=comicStart+comicReader.beats.length;
 const lastBoard=archiveStart+comicReader.boards.length-1;
+// Mobile traverses the existing drawings, omitting the two overviews and comic beats.
+const phone=matchMedia('(max-width:700px), (pointer:coarse) and (max-width:1000px) and (max-height:540px)');
+const firstYear=rooms.length+2;
+const roomSteps=rooms.map((_,i)=>i+1);
+const yearSteps=timelineStages.map((_,i)=>firstYear+i);
+const panelSteps=comicReader.boards.map((_,i)=>archiveStart+i);
+const phoneSteps=[0,...roomSteps,...yearSteps,...panelSteps];
+function phoneStep(n){
+  if(n===firstYear-1)return roomSteps.at(-1);
+  if(n===comicStart-1)return yearSteps.at(-1);
+  if(n>=comicStart && n<archiveStart)return lastBoard;
+  return n;
+}
+function picker(selector,entries){
+  const container=document.querySelector(selector);
+  return entries.map(([label,destination,description])=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;
+    if(description)button.setAttribute('aria-label',description);
+    button.addEventListener('click',()=>show(destination));
+    container.append(button);
+    return button;
+  });
+}
+const sections=picker('.section-picker',[['Project Introduction',0],['Elevation',1],['Timeline',firstYear],['Gallery',archiveStart]]);
+const roomPicker=picker('.elevation-picker',rooms.map((r,i)=>[i+1,i+1,'Elevation '+(i+1)+' · '+r.name]));
+const yearPicker=picker('.year-picker',timelineStages.map((stage,i)=>[stage.year,yearSteps[i]]));
+const panelPicker=picker('.panel-picker',comicReader.boards.map(([name],i)=>[name,panelSteps[i]]));
+function markCurrent(buttons,current){
+  buttons.forEach((button,i)=>{
+    if(i===current)button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+}
+document.querySelector('.mobile-next').addEventListener('click',()=>{show(1);roomPicker[0].focus({preventScroll:true})});
 let step=0;
 const views=rooms.map((room,index)=>{
   const figure=document.createElement('figure');
@@ -65,12 +100,17 @@ projectReturn.addEventListener('click',()=>{
   galleryEntry.focus({preventScroll:true});
 });
 function move(direction){
+  if(phone.matches){
+    const next=phoneSteps[phoneSteps.indexOf(step)+direction];
+    if(next!==undefined)show(next);
+    return;
+  }
   if(step===archiveStart-1 && direction>0){show(lastBoard);return;}
   if((step===archiveStart && direction<0) || (step===lastBoard && direction>0))return;
   show(step+direction);
 }
 function show(next){
-  step=Math.max(0,Math.min(lastBoard,next));
+  step=Math.max(0,Math.min(lastBoard,phone.matches?phoneStep(next):next));
   // Room six stays in place underneath the board during the reversible reveal.
   const inTimeline=step>=8 && step<comicStart;
   const inComic=step>=comicStart && step<archiveStart;
@@ -78,6 +118,13 @@ function show(next){
   const overview=step===comicStart-1;
   const comicOffset=inComic?step-comicStart:-1;
   const board=inArchive?step-archiveStart:-1;
+  if(phone.matches){
+    markCurrent(sections,inArchive?3:inTimeline?2:step===0?0:1);
+    markCurrent(roomPicker,step-1);
+    markCurrent(yearPicker,step-firstYear);
+    markCurrent(panelPicker,board);
+    if(inTimeline)timeline.scrollTop=0;
+  }
   nav.hidden=inComic||inArchive;
   comicEntry.hidden=!overview;
   projectReturn.hidden=step===0;
@@ -126,6 +173,7 @@ function alignBoard(){
   rail.style.setProperty('--facade-frame','translate('+left+'px,'+top+'px) scale('+scale+')');
 }
 function fitCopy(){
+  if(phone.matches){intro.querySelector('.project-copy').style.removeProperty('--copy-size');return}
   if(intro.hidden)return;
   const copy=intro.querySelector('.project-copy');
   copy.style.removeProperty('--copy-size');
@@ -140,6 +188,7 @@ function fitCopy(){
 let lastWheel=0, lastStep=0, sum=0, direction=0;
 window.addEventListener('wheel',event=>{
   if(event.ctrlKey||event.metaKey)return;
+  if(phone.matches && Math.abs(event.deltaY)>=Math.abs(event.deltaX))return;
   if(step>=8 && Math.abs(event.deltaY)>Math.abs(event.deltaX) && timeline.contains(event.target)){
     const remaining=timeline.scrollHeight-timeline.clientHeight-timeline.scrollTop;
     if(event.deltaY>0 && remaining>2 || event.deltaY<0 && timeline.scrollTop>2)return;
@@ -167,6 +216,7 @@ rail.addEventListener('touchend',e=>{
   if(!start||e.touches.length){start=null;return}
   const dx=start[0]-e.changedTouches[0].clientX,dy=start[1]-e.changedTouches[0].clientY;
   start=null;
+  if(phone.matches && Math.abs(dy)>=Math.abs(dx))return;
   if(step>=8 && step<comicStart && Math.abs(dy)>Math.abs(dx) && timeline.scrollHeight>timeline.clientHeight+2)return;
   const d=Math.abs(dx)>Math.abs(dy)?dx:dy;
   if(Math.abs(d)>32){if(e.cancelable)e.preventDefault();move(Math.sign(d))}
@@ -174,6 +224,7 @@ rail.addEventListener('touchend',e=>{
 rail.addEventListener('touchcancel',()=>start=null);
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(phone.matches && ['ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key))return;
   const directions={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1};
   if(e.key in directions){e.preventDefault();move(directions[e.key]);}
   if(e.key==='Home'){e.preventDefault();show(step>=archiveStart?archiveStart:0);}
@@ -183,6 +234,14 @@ new ResizeObserver(()=>{fitCopy();alignBoard()}).observe(rail);
 document.fonts.ready.then(()=>{fitCopy();alignBoard()});
 try{if(sessionStorage.getItem('lad2007-entering')){document.body.classList.add('arriving');sessionStorage.removeItem('lad2007-entering')}}catch{}
 const entryPoints={'#timeline':8,'#comic':comicStart,'#gallery':lastBoard,'#poster':archiveStart};
-function openEntryPoint(){show(entryPoints[location.hash]??0);}
+function openEntryPoint(){
+  show(phone.matches && location.hash==='#gallery'?archiveStart:entryPoints[location.hash]??0);
+}
+function setReaderLayout(){
+  document.documentElement.classList.toggle('phone-reader',phone.matches);
+  show(step);
+}
+phone.addEventListener('change',setReaderLayout);
+document.documentElement.classList.toggle('phone-reader',phone.matches);
 window.addEventListener('hashchange',openEntryPoint);
 openEntryPoint();

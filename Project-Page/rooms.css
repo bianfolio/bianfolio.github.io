@@ -67,3 +67,64 @@ header a span { margin-right: .28em; }
 @media(max-height:500px) and (orientation:landscape){
   .studio:has(.introduction:not([hidden])){grid-template-columns:62% 38%;}
 }
+
+/* Compact reader: the footer always selects a section; drawing-specific
+   controls sit with the artwork they affect. */
+.phone-only {display:none}
+.phone-reader .rail {touch-action:pan-y pinch-zoom}
+.phone-reader header .project-shortcut,
+.phone-reader footer > :not(.section-picker),
+.phone-reader .board, .phone-reader .timeline-overview,
+.phone-reader .introduction .instruction {display:none}
+.phone-reader footer {
+  padding:0 max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));
+  min-height:52px; justify-content:center; overflow:visible;
+}
+.phone-reader .section-picker, .phone-reader .year-picker, .phone-reader .panel-picker {
+  display:flex; align-items:center; justify-content:space-between; gap:0;
+}
+.phone-reader .section-picker {width:100%}
+.phone-reader .phone-only button {
+  background:transparent; border:0; border-bottom:1px solid transparent;
+  padding:4px; min-height:44px; font:inherit; color:#65594d;
+}
+.phone-reader .phone-only button[aria-current] {color:#385d49; border-color:currentColor; font-weight:700}
+.phone-reader .section-picker button {font-size:clamp(14px,3.8vw,17px); white-space:nowrap}
+.phone-reader .studio:has(.introduction:not([hidden])) {display:block}
+.phone-reader .studio:has(.introduction:not([hidden])) .building {display:none}
+.phone-reader .reading:has(.introduction:not([hidden])) {height:100%; display:block}
+.phone-reader .introduction {height:100%; overflow-y:auto; padding:20px var(--edge) 24px; position:relative}
+.phone-reader .introduction h1 {font-size:clamp(30px,8vw,42px); margin:.18em 48px .6em 0}
+.phone-reader .introduction .location {font-size:14px}
+.phone-reader .introduction .project-copy {columns:1; font-size:16px; line-height:1.45; text-align:start}
+.phone-reader .project-copy p + p {margin-top:.8em}
+.phone-reader .mobile-next {
+  display:grid; place-items:center; position:absolute; top:34px; right:var(--edge);
+  width:44px; height:44px; padding:0; border:0; background:transparent; color:#39684b;
+  font:34px/1 Georgia,serif;
+}
+.phone-reader .studio:not(:has(.introduction:not([hidden]))) {grid-template-columns:1fr;grid-template-rows:52% 48%}
+.phone-reader .building {
+  display:grid; grid-row:1; grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto; gap:2px 12px; padding:8px var(--edge);
+}
+.phone-reader .elevation-picker {
+  display:flex; flex-direction:column; align-self:stretch; justify-content:space-evenly;
+  grid-row:1/-1; width:42px; overflow-y:auto;
+}
+.phone-reader .elevation-picker button {flex:1; min-height:25px; padding:0; font-size:16px}
+.phone-reader .building .elevation {justify-self:center; margin:0}
+.phone-reader .drawing-caption {grid-column:2; position:static; font-size:13px}
+.phone-reader .reading:has(.perspectives:not([hidden])) {grid-row:2; padding:12px var(--edge); min-height:0}
+.phone-reader .perspectives figure {gap:8px}
+.phone-reader .perspectives img {align-self:center; object-position:center; max-width:100%; max-height:81%; min-height:0}
+.phone-reader .year-picker,.phone-reader .panel-picker {padding:0 var(--edge)}
+.phone-reader .year-picker button,.phone-reader .panel-picker button {font-size:clamp(13px,3.5vw,17px)}
+.phone-reader .board-archive:not([hidden]) {grid-template-rows:auto minmax(0,1fr)}
+.phone-reader .phase {min-height:0}
+@media(orientation:landscape) {
+  .phone-reader .studio:not(:has(.introduction:not([hidden]))) {grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr)}
+  .phone-reader .building {grid-column:1}
+  .phone-reader .reading:has(.perspectives:not([hidden])) {grid-column:2; grid-row:1}
+  .phone-reader .introduction .project-copy {max-width:68ch}
+}
