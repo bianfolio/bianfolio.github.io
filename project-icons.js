@@ -30,11 +30,6 @@
   const entries = document.createElement('div');
   entries.className = 'phone-entries';
   route.append(entries);
-  function sizeEntries() {
-    entries.style.setProperty('--board-scale', route.clientWidth / 390);
-  }
-  new ResizeObserver(sizeEntries).observe(route);
-  sizeEntries();
   for (const button of works.querySelectorAll('.project-icon')) {
     const project = document.getElementById(button.getAttribute('aria-controls'));
     const mobileFrames = project.querySelector('.mobile-frames');

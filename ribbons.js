@@ -73,6 +73,7 @@
     if (!mobile.matches) return;
     const page = folio.getBoundingClientRect();
     const photo = portrait.getBoundingClientRect();
+    projects.style.setProperty('--board-scale', projects.clientWidth / 390);
     const section = projects.parentElement;
     // Register the project area to the drawn board, allowing extra room for wrapped text.
     const padding = Math.max(16, page.width * 1494 / 390 - (section.getBoundingClientRect().top - page.top));
@@ -106,7 +107,13 @@
     bindScroll();
   }
 
-  const observer = new ResizeObserver(fitRibbon);
+  // Updating the fitted contour can resize the folio itself. Apply it after
+  // the current resize notification cycle, including late font loads in Safari.
+  let resizeFrame = 0;
+  const observer = new ResizeObserver(() => {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; fitRibbon(); });
+  });
   for (const region of [folio, portrait, projects, folio.querySelector('.experience')]) {
     observer.observe(region);
   }
