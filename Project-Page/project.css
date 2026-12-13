@@ -215,3 +215,10 @@ main{padding-bottom:clamp(54px,6vw,96px)}
   .sequence h3 { margin-bottom:var(--drawing-gap); }
   .perspective { cursor:auto; }
 }
+
+/* Keep the same project label in view during the desktop opening drawing. */
+.reading-transect body > .project-header {
+  display:flex; position:fixed; inset:0 0 auto; z-index:11; pointer-events:none;
+}
+.reading-transect .project-header .portfolio-link { visibility:hidden; }
+#transect-track .stage { padding-top:54px; }

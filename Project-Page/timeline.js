@@ -244,6 +244,14 @@ function arrange(index){
    const zone=zoneStarts.findLastIndex(start=>start<=location);
    return screen(pointOn(route,location),zone);
  });
+ // In 2040 the final building is still to come. Carry its approach past the
+ // viewport along the last segment, then return to the drawn endpoint in Future.
+ if(index===timelineStages.length-2){
+   const end=points.at(-1),previous=points.at(-2);
+   const extension=Math.max(0,w+12-end[0]);
+   end[1]+=extension*(end[1]-previous[1])/(end[0]-previous[0]);
+   end[0]+=extension;
+ }
  const art=objects.map(({id,stage})=>{
    const zone=stageZone[stage],k=scales[zone];
    const [left,top,iw,ih]=bounds[id];

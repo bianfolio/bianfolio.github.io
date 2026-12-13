@@ -46,3 +46,21 @@
     transform: none;
   }
 }
+
+.project-header {
+  --header-edge:clamp(16px,4vw,64px);
+  width:100%; max-width:none; min-height:54px; height:auto; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:flex-start; gap:12px;
+  padding:6px max(var(--header-edge),env(safe-area-inset-right)) 6px max(var(--header-edge),env(safe-area-inset-left));
+}
+.project-header .portfolio-link { flex:none; }
+.project-meta {
+  margin-inline-start:auto; text-align:right;
+  font:400 14px/1.25 Garamond,Georgia,serif;
+}
+.project-meta > span { display:inline-block; font:inherit; }
+.project-meta .studio-code::before { content:"\00b7\00a0"; }
+@media(max-width:580px) {
+  .project-meta > span { display:block; }
+  .project-meta .studio-code::before { content:none; }
+}
