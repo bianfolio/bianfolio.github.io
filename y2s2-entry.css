@@ -56,3 +56,20 @@
 
 .postcard-departure{position:fixed;inset:0;overflow:hidden;z-index:10000;pointer-events:auto}
 .postcard-departure img{position:absolute;display:block;max-width:none;transform-origin:center}
+
+.phone-entries { display:none; }
+@media (max-width:760px) {
+  .phone-entries {
+    display:block; position:absolute; left:0; top:0; width:390px;
+    transform:scale(var(--board-scale)); transform-origin:top left;
+    -webkit-text-size-adjust:100%; text-size-adjust:100%; pointer-events:none;
+  }
+  .phone-entries > .zine-entry { position:absolute; }
+  .phone-entries [data-project="Y3S1"] { margin:16px 0 0 2px; }
+  .phone-entries [data-project="Y2S2"] { margin:5px 0 0 -10px; }
+  .phone-entries [data-project="Y2S1"] { margin:4px 0 0 3px; }
+  .phone-entries [data-project="Y1S1"] { margin-left:-2px; }
+  @media (prefers-reduced-motion:no-preference) {
+    .phone-entries > :not([hidden]) article { animation:unfold-entry .5s ease-out both; }
+  }
+}
