@@ -171,14 +171,10 @@ html.resolving-transect{overflow:hidden}
 #scene-surface img{position:absolute;inset:0;object-position:var(--focus,50%) 50%}
 #scene-surface .near{transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),0);will-change:transform}
 main{padding-bottom:clamp(54px,6vw,96px)}
-#return-top{position:fixed;z-index:12;right:max(4px,env(safe-area-inset-right));top:55%;transform:translateY(-50%);display:grid;place-items:center;isolation:isolate}
+#return-top{z-index:12;display:grid;place-items:center;isolation:isolate}
 #return-top img{grid-area:1/1;pointer-events:none}
 #return-top .lotus-stem{opacity:var(--stem,1)}
 #return-top .lotus-bloom{opacity:var(--bloom,0);mask-image:radial-gradient(ellipse at 50% 98%,black var(--grown,0%),transparent var(--tip,0%))}
-@media(max-width:700px){#return-top{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none}}
-@media (max-width: 700px) {
-  .reading-transect #return-top { top: max(8px, env(safe-area-inset-top)); bottom: auto; }
-}
 
 /* The animation transfers reading focus to this heading. */
 #transects h2[tabindex="-1"]:focus { outline: none; }

@@ -100,6 +100,7 @@
   /* A single coordinate system keeps the traced edges, slots and plaques registered. */
   .home .folio {
     width: 100%;
+    max-width: none;
     aspect-ratio: 595.275574 / 1700.582110;
     container-type: inline-size;
   }
@@ -176,11 +177,7 @@
 }
 
 .back-to-top {
-  position: fixed;
   z-index: 5;
-  top: 50%;
-  right: max(env(safe-area-inset-right), clamp(.5rem, 2.4vw, 2.75rem));
-  transform: translateY(-50%);
 
   min-height: 44px;
   display: grid;
