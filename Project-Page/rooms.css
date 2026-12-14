@@ -96,7 +96,7 @@ header a span { margin-right: .28em; }
 .phone-reader .introduction:not([hidden]) {display:grid; grid-template-rows:auto minmax(0,max-content) auto; align-content:start; height:100%; overflow:hidden; padding:20px var(--edge) 24px; position:relative}
 .phone-reader .introduction h1 {font-size:clamp(30px,8vw,42px); margin:.18em 48px .6em 0}
 .phone-reader .introduction .location {font-size:14px}
-.phone-reader .introduction .project-copy {overflow-y:auto; overscroll-behavior:contain; columns:1; font-size:16px; line-height:1.45; text-align:start}
+.phone-reader .introduction .project-copy {overflow-y:auto; overscroll-behavior:contain; columns:auto; font-size:14px; line-height:1.48; text-align:justify; text-align-last:start}
 .phone-reader .project-copy p + p {margin-top:.8em}
 .phone-reader .mobile-next {
   display:grid; place-items:center; position:absolute; top:18px; right:var(--edge);
@@ -132,4 +132,18 @@ header a span { margin-right: .28em; }
 .introduction .publication-link {
   display:block; width:fit-content; margin-top:1em; color:#65594d;
   font-size:15px; line-height:1.35; text-decoration:underline; text-underline-offset:.22em;
+}
+
+.phone-reader .intro-postcards {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  margin:0 0 1em;
+}
+.intro-postcards img {display:block; width:100%; height:auto}
+@media (orientation:landscape) {
+  .phone-reader .introduction .project-copy {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+    gap:.8em 20px; max-width:none; align-content:start;
+  }
+  .phone-reader .intro-postcards {grid-row:1/3; align-self:start; margin:0}
+  .phone-reader .project-copy p {grid-column:2; margin:0}
 }
