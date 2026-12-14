@@ -93,7 +93,7 @@ header a span { margin-right: .28em; }
 .phone-reader .studio:has(.introduction:not([hidden])) {display:block}
 .phone-reader .studio:has(.introduction:not([hidden])) .building {display:none}
 .phone-reader .reading:has(.introduction:not([hidden])) {height:100%; display:block}
-.phone-reader .introduction:not([hidden]) {display:grid; grid-template-rows:auto minmax(0,1fr); height:100%; overflow:hidden; padding:20px var(--edge) 24px; position:relative}
+.phone-reader .introduction:not([hidden]) {display:grid; grid-template-rows:auto minmax(0,max-content) auto; align-content:start; height:100%; overflow:hidden; padding:20px var(--edge) 24px; position:relative}
 .phone-reader .introduction h1 {font-size:clamp(30px,8vw,42px); margin:.18em 48px .6em 0}
 .phone-reader .introduction .location {font-size:14px}
 .phone-reader .introduction .project-copy {overflow-y:auto; overscroll-behavior:contain; columns:1; font-size:16px; line-height:1.45; text-align:start}
@@ -127,4 +127,9 @@ header a span { margin-right: .28em; }
   .phone-reader .building {grid-column:1}
   .phone-reader .reading:has(.perspectives:not([hidden])) {grid-column:2; grid-row:1}
   .phone-reader .introduction .project-copy {max-width:68ch}
+}
+
+.introduction .publication-link {
+  display:block; width:fit-content; margin-top:1em; color:#65594d;
+  font-size:15px; line-height:1.35; text-decoration:underline; text-underline-offset:.22em;
 }
