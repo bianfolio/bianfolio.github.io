@@ -150,20 +150,24 @@ body:has(#viewer[open]) { overflow: hidden; }
   }
 }
 @media (max-width: 760px) {
-  .poly > .header { padding: .6rem 0 0; gap: 1.6rem; }
-  .poly .header nav { order: -1; width: 100%; font-size: 1rem; }
-  .poly h1 { font-size: 1.34rem; }
-  .poly h1 span { line-height: 1.2; font-size: .98rem; }
-  .opening, .studies, .studies.air, .studies.campus { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .poly > .header { padding: .6rem 0 0; gap: 1.35rem; }
+  .poly .header nav { order: -1; width: 100%; font-size: .875rem; }
+  .poly h1 { font-size: 1.125rem; }
+  .poly h1 span { line-height: 1.25; font-size: .875rem; }
+  .opening, .studies, .studies.air, .studies.campus { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .copy { display: contents; }
-  .copy .context { margin: 0 0 -.85rem; font-size: .82rem; }
-  .poly .copy h2 { font-size: clamp(2.8rem, 11.9vw, 4rem); }
-  .copy .place { margin: -1.15rem 0 -.4rem; font-size: 1rem; }
-  .copy p:not(.context, .place) { order: 1; margin: 0; font-size: 1.12rem; line-height: 1.4; }
-  .copy p + p:not(.place, .role) { margin-top: -.75rem; }
-  .copy p.role { font-size: 1.04rem; }
-  .poly figcaption { padding-top: .7rem; font-size: 1rem; }
-  .studies { margin-top: 1.9rem; }
+  .copy .context { margin: 0 0 -.65rem; font-size: .6875rem; }
+  .poly .copy h2, #apex-title, #university-title {
+    font-size: clamp(1.625rem, 8.3vw, 2.25rem);
+    line-height: 1.06;
+  }
+  .copy .place { margin: -.85rem 0 -.2rem; font-size: .875rem; }
+  .copy p:not(.context, .place) { order: 1; margin: 0; font-size: .9375rem; line-height: 1.45; }
+  .copy p + p:not(.place, .role) { margin-top: -.55rem; }
+  .copy p.role { font-size: .875rem; }
+  .poly figcaption { padding-top: .6rem; font-size: .875rem; }
+  .studies { margin-top: 1.65rem; }
+  .poly footer, .controls button { font-size: .9375rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.poly) { scroll-behavior: auto; }
