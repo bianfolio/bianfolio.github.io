@@ -167,9 +167,11 @@
   .home .history-row { padding: 0; }
   .home #education {
     margin-right: -11cqw;
-    grid-template-columns: minmax(0, .76fr) minmax(0, 1fr) minmax(max-content, 1.44fr);
+    padding-bottom: 2rem;
+    grid-template-columns: minmax(min-content, .76fr) minmax(0, 1fr) minmax(max-content, 1.44fr);
     column-gap: 3.825cqw;
   }
+  .home #education p { font-size: min(.91rem, 1.7cqw); }
   .home .poly-education p { max-width: none; white-space: nowrap; }
   .home #professional-practice .atelier-entry { grid-area: 1 / 2; }
   .home #education { min-height: 22.9cqw; align-content: start; }
